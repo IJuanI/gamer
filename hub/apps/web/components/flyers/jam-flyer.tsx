@@ -1,11 +1,11 @@
 "use client";
 
 import { Gamepad2, Hexagon, Zap, Joystick, Swords } from "lucide-react";
-import { JAM_FLYER_DATA, type JamFlyerData } from "@/lib/jam-flyer-data";
-import { FLYER_BRANDS } from "@/lib/flyer-brands";
+import { FLYER_BRANDS, JAM_ARTWORK, type FlyerBrand } from "@/lib/flyer-brands";
 import type { FlyerFormat } from "@/lib/flyer-formats";
 import {
   DATE_FALLBACK,
+  FLYER_DEFAULTS,
   MAX_SPONSORS,
   isFieldHidden,
   venueShown,
@@ -18,11 +18,15 @@ import {
 import { FlyerBackdrop } from "@/components/flyers/flyer-backdrop";
 import { Reveal } from "@/components/flyers/story-motion";
 
-/** The principal Jam artwork has no eyebrow line; only repost variants add one. */
-const JAM_DEFAULT_EYEBROW = JAM_FLYER_DATA.eyebrow;
-
-/** The Jam event data, with the venue as an object so it can be a MiradorTEC logo, text or an upload. */
-export type JamEvent = Omit<JamFlyerData, "venue"> & { venue: VenueData };
+/** The Jam-style event data. The venue is an object so it can be a MiradorTEC logo, text or an upload. */
+export interface JamEvent {
+  eyebrow: string;
+  title: string;
+  heroText: string;
+  dateRange: string;
+  venue: VenueData;
+  city: string;
+}
 
 /** Splits the hero copy into its two lines: "Torneo de … Videojuegos." and "Crea, colabora e innova." */
 function heroLines(text: string): [string, string] {
@@ -30,12 +34,19 @@ function heroLines(text: string): [string, string] {
   return cut === -1 ? [text, ""] : [text.slice(0, cut + 1), text.slice(cut + 2)];
 }
 
+/** An rgba() colour built from an "r,g,b" triple. */
+function tint(rgb: string, alpha: number): string {
+  return `rgba(${rgb},${alpha})`;
+}
+
 /**
- * Paraná Game Jam flyer — a phone-first announcement, not a site recap.
+ * Jam-style event flyer, shared by Paraná Game Jam and Global Game Jam — a phone-first announcement, not a site recap.
  * Big type, a dense field of motifs across the whole canvas, minimal copy.
  * The "clasico" background is this HUD field. Other backgrounds replace it with the shared patterns.
+ * Colours come from the brand tokens and JAM_ARTWORK, so each variant keeps its own palette.
  */
 export function JamFlyer({
+  brandId = "jam",
   event,
   format,
   hidden = {},
@@ -43,6 +54,7 @@ export function JamFlyer({
   eventLogo = "",
   sponsors = [],
 }: {
+  brandId?: Extract<FlyerBrand, "jam" | "globaljam">;
   event: JamEvent;
   format: FlyerFormat;
   hidden?: FlyerHidden;
@@ -54,6 +66,11 @@ export function JamFlyer({
    */
   sponsors?: SponsorLogo[];
 }) {
+  const brand = FLYER_BRANDS[brandId];
+  const art = JAM_ARTWORK[brandId];
+  const defaults = FLYER_DEFAULTS[brandId];
+  const A = art.accentRgb;
+  const B = art.accentAltRgb;
   const { width, height, safeZone } = format;
   const shown = (key: keyof FlyerHidden) => !isFieldHidden(hidden, key);
   const eventLogoShown = shown("eventLogo") && eventLogo !== "";
@@ -71,14 +88,18 @@ export function JamFlyer({
   const footerBottomMargin = 64 * u; // independent bottom margin for just the footer mark
   const footerLeftMargin = 90 * u; // independent left margin for just the footer mark
   const isImageVenue = event.venue.mode === "mirador" || event.venue.mode === "logo";
+  // The Jam wordmark stands in for the title only while the title is still the default; edited titles are drawn as text.
+  const titleIsDefault = event.title.trim() === defaults.title;
+  const showTitleImage = Boolean(brand.titleImage) && titleIsDefault;
+  const showTitleText = !showTitleImage && event.title.trim() !== "";
 
   return (
     <div
       className="flyer-frame relative overflow-hidden"
-      style={{ width, height, background: "#0b1020" }}
+      style={{ width, height, background: brand.bg }}
     >
       {background !== "clasico" && (
-        <FlyerBackdrop brand={FLYER_BRANDS.jam} width={width} height={height} u={u} background={background} />
+        <FlyerBackdrop brand={brand} width={width} height={height} u={u} background={background} />
       )}
 
       {background === "clasico" && (
@@ -87,35 +108,34 @@ export function JamFlyer({
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage:
-                "linear-gradient(rgba(60, 255, 158, 0.3) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(60, 255, 158, 0.3) 1.5px, transparent 1.5px)",
+              backgroundImage: `linear-gradient(${tint(A, 0.3)} 1.5px, transparent 1.5px), linear-gradient(90deg, ${tint(A, 0.3)} 1.5px, transparent 1.5px)`,
               backgroundSize: `${80 * u}px ${80 * u}px`,
             }}
           />
 
           {/* dense field of motifs across the entire canvas */}
-          <Hexagon className="absolute" style={{ top: "5%", left: "8%", width: 64 * u, height: 64 * u, color: "rgba(139,108,255,0.4)" }} />
-          <Hexagon className="absolute" style={{ top: "63%", right: "8%", width: 52 * u, height: 52 * u, color: "rgba(60,255,158,0.35)" }} />
-          <Hexagon className="absolute" style={{ bottom: "6%", left: "14%", width: 40 * u, height: 40 * u, color: "rgba(139,108,255,0.3)", transform: "rotate(18deg)" }} />
-          <Hexagon className="absolute" style={{ top: "34%", right: "20%", width: 30 * u, height: 30 * u, color: "rgba(60,255,158,0.3)", transform: "rotate(8deg)" }} />
-          <Hexagon className="absolute" style={{ top: "78%", left: "24%", width: 26 * u, height: 26 * u, color: "rgba(139,108,255,0.28)" }} />
-          <Gamepad2 className="absolute" style={{ top: "16%", right: "10%", width: 46 * u, height: 46 * u, color: "rgba(60,255,158,0.4)" }} />
-          <Joystick className="absolute" style={{ top: "46%", left: "6%", width: 44 * u, height: 44 * u, color: "rgba(139,108,255,0.35)" }} />
-          <Swords className="absolute" style={{ bottom: "24%", right: "12%", width: 42 * u, height: 42 * u, color: "rgba(139,108,255,0.32)" }} />
-          <Swords className="absolute" style={{ top: "3%", left: "34%", width: 28 * u, height: 28 * u, color: "rgba(60,255,158,0.32)", transform: "rotate(-20deg)" }} />
-          <Gamepad2 className="absolute" style={{ bottom: "3%", right: "34%", width: 30 * u, height: 30 * u, color: "rgba(139,108,255,0.3)" }} />
-          <Zap className="absolute" style={{ top: "9%", right: "26%", width: 34 * u, height: 34 * u, color: "rgba(60,255,158,0.45)" }} />
-          <Zap className="absolute" style={{ bottom: "10%", right: "30%", width: 28 * u, height: 28 * u, color: "rgba(139,108,255,0.4)" }} />
-          <Zap className="absolute" style={{ top: "58%", right: "4%", width: 24 * u, height: 24 * u, color: "rgba(60,255,158,0.35)" }} />
-          <Zap className="absolute" style={{ bottom: "42%", left: "4%", width: 22 * u, height: 22 * u, color: "rgba(139,108,255,0.35)" }} />
+          <Hexagon className="absolute" style={{ top: "5%", left: "8%", width: 64 * u, height: 64 * u, color: tint(B, 0.4) }} />
+          <Hexagon className="absolute" style={{ top: "63%", right: "8%", width: 52 * u, height: 52 * u, color: tint(A, 0.35) }} />
+          <Hexagon className="absolute" style={{ bottom: "6%", left: "14%", width: 40 * u, height: 40 * u, color: tint(B, 0.3), transform: "rotate(18deg)" }} />
+          <Hexagon className="absolute" style={{ top: "34%", right: "20%", width: 30 * u, height: 30 * u, color: tint(A, 0.3), transform: "rotate(8deg)" }} />
+          <Hexagon className="absolute" style={{ top: "78%", left: "24%", width: 26 * u, height: 26 * u, color: tint(B, 0.28) }} />
+          <Gamepad2 className="absolute" style={{ top: "16%", right: "10%", width: 46 * u, height: 46 * u, color: tint(A, 0.4) }} />
+          <Joystick className="absolute" style={{ top: "46%", left: "6%", width: 44 * u, height: 44 * u, color: tint(B, 0.35) }} />
+          <Swords className="absolute" style={{ bottom: "24%", right: "12%", width: 42 * u, height: 42 * u, color: tint(B, 0.32) }} />
+          <Swords className="absolute" style={{ top: "3%", left: "34%", width: 28 * u, height: 28 * u, color: tint(A, 0.32), transform: "rotate(-20deg)" }} />
+          <Gamepad2 className="absolute" style={{ bottom: "3%", right: "34%", width: 30 * u, height: 30 * u, color: tint(B, 0.3) }} />
+          <Zap className="absolute" style={{ top: "9%", right: "26%", width: 34 * u, height: 34 * u, color: tint(A, 0.45) }} />
+          <Zap className="absolute" style={{ bottom: "10%", right: "30%", width: 28 * u, height: 28 * u, color: tint(B, 0.4) }} />
+          <Zap className="absolute" style={{ top: "58%", right: "4%", width: 24 * u, height: 24 * u, color: tint(A, 0.35) }} />
+          <Zap className="absolute" style={{ bottom: "42%", left: "4%", width: 22 * u, height: 22 * u, color: tint(B, 0.35) }} />
 
-          <div className="absolute rounded-full" style={{ top: "24%", right: "22%", width: 14 * u, height: 14 * u, backgroundColor: "#3cff9e", opacity: 0.7 }} />
-          <div className="absolute rounded-full" style={{ top: "55%", left: "20%", width: 12 * u, height: 12 * u, backgroundColor: "#8b6cff", opacity: 0.7 }} />
-          <div className="absolute rounded-full" style={{ bottom: "34%", left: "10%", width: 10 * u, height: 10 * u, backgroundColor: "#3cff9e", opacity: 0.6 }} />
-          <div className="absolute rounded-full" style={{ top: "8%", left: "40%", width: 10 * u, height: 10 * u, backgroundColor: "#8b6cff", opacity: 0.6 }} />
-          <div className="absolute rounded-full" style={{ top: "38%", right: "36%", width: 8 * u, height: 8 * u, backgroundColor: "#3cff9e", opacity: 0.55 }} />
-          <div className="absolute rounded-full" style={{ bottom: "18%", left: "30%", width: 8 * u, height: 8 * u, backgroundColor: "#8b6cff", opacity: 0.55 }} />
-          <div className="absolute rounded-full" style={{ top: "70%", right: "18%", width: 9 * u, height: 9 * u, backgroundColor: "#3cff9e", opacity: 0.55 }} />
+          <div className="absolute rounded-full" style={{ top: "24%", right: "22%", width: 14 * u, height: 14 * u, backgroundColor: brand.accent, opacity: 0.7 }} />
+          <div className="absolute rounded-full" style={{ top: "55%", left: "20%", width: 12 * u, height: 12 * u, backgroundColor: brand.accentAlt, opacity: 0.7 }} />
+          <div className="absolute rounded-full" style={{ bottom: "34%", left: "10%", width: 10 * u, height: 10 * u, backgroundColor: brand.accent, opacity: 0.6 }} />
+          <div className="absolute rounded-full" style={{ top: "8%", left: "40%", width: 10 * u, height: 10 * u, backgroundColor: brand.accentAlt, opacity: 0.6 }} />
+          <div className="absolute rounded-full" style={{ top: "38%", right: "36%", width: 8 * u, height: 8 * u, backgroundColor: brand.accent, opacity: 0.55 }} />
+          <div className="absolute rounded-full" style={{ bottom: "18%", left: "30%", width: 8 * u, height: 8 * u, backgroundColor: brand.accentAlt, opacity: 0.55 }} />
+          <div className="absolute rounded-full" style={{ top: "70%", right: "18%", width: 9 * u, height: 9 * u, backgroundColor: brand.accent, opacity: 0.55 }} />
 
           {/* big thin circular rings, bleeding off the canvas edges */}
           <div
@@ -125,7 +145,7 @@ export function JamFlyer({
               left: -width * 0.5,
               width: width * 1.15,
               height: width * 1.15,
-              border: `${2 * u}px solid rgba(60,255,158,0.4)`,
+              border: `${2 * u}px solid ${tint(A, 0.4)}`,
             }}
           />
           <div
@@ -135,7 +155,7 @@ export function JamFlyer({
               right: -width * 0.4,
               width: width * 1.3,
               height: width * 1.3,
-              border: `${2 * u}px solid rgba(139,108,255,0.4)`,
+              border: `${2 * u}px solid ${tint(B, 0.4)}`,
             }}
           />
         </>
@@ -144,14 +164,14 @@ export function JamFlyer({
       {/* HUD corner brackets, bigger */}
       <div
         className="absolute"
-        style={{ top: safeZone.top, left: safeZone.left, width: 72 * u, height: 72 * u, borderTop: `${3 * u}px solid #3cff9e`, borderLeft: `${3 * u}px solid #3cff9e` }}
+        style={{ top: safeZone.top, left: safeZone.left, width: 72 * u, height: 72 * u, borderTop: `${3 * u}px solid ${brand.accent}`, borderLeft: `${3 * u}px solid ${brand.accent}` }}
       />
       <div
         className="absolute"
-        style={{ top: safeZone.top, right: safeZone.right, width: 72 * u, height: 72 * u, borderTop: `${3 * u}px solid #8b6cff`, borderRight: `${3 * u}px solid #8b6cff` }}
+        style={{ top: safeZone.top, right: safeZone.right, width: 72 * u, height: 72 * u, borderTop: `${3 * u}px solid ${brand.accentAlt}`, borderRight: `${3 * u}px solid ${brand.accentAlt}` }}
       />
 
-      {/* Layout: empty top margin (gamepad mark centered in it) / title dead center / remaining
+      {/* Layout: empty top margin (mark centered in it) / title dead center / remaining
           space spread evenly below / footer pinned to the bottom with its own small margin */}
       <div
         className="absolute grid"
@@ -165,28 +185,47 @@ export function JamFlyer({
         }}
       >
         <div className="flex items-center justify-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/jam/logo.svg"
-            alt=""
-            style={{
-              width: 260 * u,
-              height: "auto",
-              transform: "rotate(-26deg)",
-              transformOrigin: "85% 85%",
-            }}
-          />
+          {art.mark && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={art.mark}
+              alt=""
+              style={{
+                width: 260 * u,
+                height: "auto",
+                transform: art.markRotate ? `rotate(${art.markRotate}deg)` : undefined,
+                transformOrigin: "85% 85%",
+              }}
+            />
+          )}
         </div>
 
         <div className="flex justify-center" style={{ transform: `translateY(${contentShift}px)` }}>
-          {shown("title") && (
+          {shown("title") && showTitleImage && brand.titleImage && (
             <Reveal order={3} u={u}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/jam/pgj-logo.png"
-                alt="Paraná Game Jam"
+                src={brand.titleImage}
+                alt={brand.name}
                 style={{ width: isSquare ? "72%" : "88%", height: "auto" }}
               />
+            </Reveal>
+          )}
+          {shown("title") && showTitleText && (
+            <Reveal order={3} u={u}>
+              <p
+                className="text-center"
+                style={{
+                  fontSize: (isSquare ? 84 : 112) * u,
+                  fontWeight: 900,
+                  lineHeight: 1,
+                  color: brand.titleColor ?? brand.text,
+                  maxWidth: "92%",
+                  overflowWrap: "break-word",
+                }}
+              >
+                {event.title}
+              </p>
             </Reveal>
           )}
         </div>
@@ -199,10 +238,10 @@ export function JamFlyer({
           <div>
             {shown("subtitle") && (
               <Reveal order={4} u={u}>
-                <p className="font-medium" style={{ fontSize: 30 * u, lineHeight: 1.3, color: "#d6dcff" }}>
+                <p className="font-medium" style={{ fontSize: 30 * u, lineHeight: 1.3, color: art.body }}>
                   {heroLine1}
                 </p>
-                <p className="mt-[1%] font-medium" style={{ fontSize: 46 * u, lineHeight: 1.3, color: "#d6dcff" }}>
+                <p className="mt-[1%] font-medium" style={{ fontSize: 46 * u, lineHeight: 1.3, color: art.body }}>
                   {heroLine2}
                 </p>
               </Reveal>
@@ -212,22 +251,22 @@ export function JamFlyer({
           {/* Group 2: date + lugar, kept close together, same horizontal span
               (grid, not flex, so both rows reliably share the width of the widest one) */}
           <div className="grid justify-items-stretch" style={{ rowGap: 18 * u }}>
-            {shown("eyebrow") && event.eyebrow && event.eyebrow !== JAM_DEFAULT_EYEBROW && (
+            {shown("eyebrow") && event.eyebrow && event.eyebrow !== defaults.eyebrow && (
               <Reveal order={2} u={u}>
-                <p className="font-semibold text-center uppercase tracking-[0.2em]" style={{ fontSize: 30 * u, color: "#3cff9e" }}>
+                <p className="font-semibold text-center uppercase tracking-[0.2em]" style={{ fontSize: 30 * u, color: brand.accent }}>
                   {event.eyebrow}
                 </p>
               </Reveal>
             )}
             {shown("date") && (
               <Reveal order={5} u={u}>
-                <p className="font-bold text-center" style={{ fontSize: 64 * u, color: event.dateRange.trim() ? "#ffffff" : "#8b6cff" }}>
+                <p className="font-bold text-center" style={{ fontSize: 64 * u, color: event.dateRange.trim() ? brand.text : brand.accentAlt }}>
                   {event.dateRange.trim() || DATE_FALLBACK}
                 </p>
               </Reveal>
             )}
 
-            {/* MiradorTEC — venue pill, exact styling pulled from the site's source
+            {/* Venue pill — exact styling pulled from the site's source
                 (bg-card/50, border-primary/30, rounded = 4px, text-muted-foreground).
                 Image venues get more inner margin so the logo breathes. */}
             {showVenue && (
@@ -237,16 +276,16 @@ export function JamFlyer({
                   style={{
                     gap: 22 * u,
                     borderRadius: 4 * u,
-                    border: `1px solid rgba(60,255,158,0.3)`,
-                    backgroundColor: "rgba(18,24,45,0.5)",
+                    border: `1px solid ${tint(A, 0.3)}`,
+                    backgroundColor: art.panel,
                     padding: isImageVenue ? `${28 * u}px ${44 * u}px` : `${12 * u}px ${24 * u}px`,
                   }}
                 >
-                  <span className="font-bold leading-none" style={{ fontSize: 38 * u, color: "#b6c2ff" }}>
+                  <span className="font-bold leading-none" style={{ fontSize: 38 * u, color: brand.muted }}>
                     LUGAR:
                   </span>
                   {event.venue.mode === "text" ? (
-                    <span className="font-bold leading-none" style={{ fontSize: 38 * u, color: "#b6c2ff" }}>
+                    <span className="font-bold leading-none" style={{ fontSize: 38 * u, color: brand.muted }}>
                       {venueText(event.venue)}
                     </span>
                   ) : (
@@ -265,7 +304,7 @@ export function JamFlyer({
           {/* Group 3: city */}
           {shown("city") && (
             <Reveal order={7} u={u}>
-              <p className="font-semibold" style={{ fontSize: 44 * u, color: "#d6dcff", transform: `translateY(${4 * u}px)` }}>
+              <p className="font-semibold" style={{ fontSize: 44 * u, color: art.body, transform: `translateY(${4 * u}px)` }}>
                 {event.city}
               </p>
             </Reveal>

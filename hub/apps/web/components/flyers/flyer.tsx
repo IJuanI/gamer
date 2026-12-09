@@ -6,7 +6,6 @@ import { JamFlyer } from "@/components/flyers/jam-flyer";
 import { FLYER_BRANDS, type FlyerBrand } from "@/lib/flyer-brands";
 import type { FlyerFormat } from "@/lib/flyer-formats";
 import { variantEyebrow, type EventVariant, type FlyerData, type FlyerHidden, type FlyerKind, type InfographicVariant } from "@/lib/flyer-kinds";
-import { JAM_FLYER_DATA } from "@/lib/jam-flyer-data";
 
 interface FlyerProps {
   brand: FlyerBrand;
@@ -19,28 +18,29 @@ interface FlyerProps {
   hidden: FlyerHidden;
 }
 
-/** Routes to the right artwork. The Jam principal event keeps its original dedicated layout. */
+/** Routes to the right artwork. The Jam principal event keeps its dedicated layout, shared by both Jam variants. */
 export function Flyer({ brand, kind, variant, infoVariant, data, format, now, hidden }: FlyerProps) {
   const eyebrow = kind === "event" ? variantEyebrow(data, variant) : data.eyebrow;
   if (kind === "infographic") {
     return <InfographicFlyer brand={FLYER_BRANDS[brand]} variant={infoVariant} data={data} format={format} hidden={hidden} />;
   }
   // The Jam principal artwork is approved as-is. Repost variants use the shared layouts so they differ visibly.
-  if (brand === "jam" && kind === "event" && variant === "principal") {
+  if ((brand === "jam" || brand === "globaljam") && kind === "event" && variant === "principal") {
     return (
       <JamFlyer
+        brandId={brand}
         format={format}
         hidden={hidden}
         background={data.background}
         eventLogo={data.eventLogo}
         sponsors={data.sponsors}
         event={{
-          ...JAM_FLYER_DATA,
           eyebrow,
+          title: data.title,
+          heroText: data.subtitle,
           dateRange: data.dateText,
           venue: data.venue,
           city: data.city,
-          heroText: data.subtitle,
         }}
       />
     );
