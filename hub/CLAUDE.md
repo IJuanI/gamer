@@ -15,6 +15,8 @@ Also read the root [../CLAUDE.md](../CLAUDE.md) — brand rules there still appl
   `gamer-hub`'s Cloudflare Workers Build trigger auto-builds and deploys on
   every push to `main` — pushing straight to `main` means a broken commit
   (e.g. a typecheck error) goes live before anyone reviews it.
+  The trigger is `gamer-hub-main` (branch `main`, paths `hub/**` and `.github/**`).
+  Don't set `path_excludes` to `**`: it blocks every build.
 
 ## Scope discipline
 
