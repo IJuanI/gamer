@@ -18,14 +18,14 @@ interface FlyerProps {
   hidden: FlyerHidden;
 }
 
-/** Routes to the right artwork. The Jam principal event keeps its dedicated layout, shared by both Jam variants. */
+/** Routes to the right artwork. The Jam principal event keeps its dedicated layout. */
 export function Flyer({ brand, kind, variant, infoVariant, data, format, now, hidden }: FlyerProps) {
   const eyebrow = kind === "event" ? variantEyebrow(data, variant) : data.eyebrow;
   if (kind === "infographic") {
     return <InfographicFlyer brand={FLYER_BRANDS[brand]} variant={infoVariant} data={data} format={format} hidden={hidden} />;
   }
   // The Jam principal artwork is approved as-is. Repost variants use the shared layouts so they differ visibly.
-  if ((brand === "jam" || brand === "globaljam") && kind === "event" && variant === "principal") {
+  if (brand === "jam" && kind === "event" && variant === "principal") {
     return (
       <JamFlyer
         brandId={brand}

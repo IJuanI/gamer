@@ -178,19 +178,6 @@ export const FLYER_DEFAULTS: Record<FlyerBrand, FlyerData> = {
       { name: "Ghost Creative Studio", src: "/ghost-creative-studio-logo.png" },
     ],
   },
-  globaljam: {
-    eyebrow: "Global Game Jam",
-    title: "Global Game Jam",
-    subtitle: "Un fin de semana para crear juegos con la comunidad.",
-    dateText: "",
-    venue: EMPTY_VENUE,
-    city: "Paraná, Entre Ríos",
-    countdownTo: "2026-10-16T09:00:00-03:00",
-    itemsText: "Precio | A definir\nHorario | A definir\nCupos | 0/0\nParticipantes | 0",
-    background: "clasico",
-    eventLogo: "",
-    sponsors: [],
-  },
   gamedevs: {
     eyebrow: "Comunidad de desarrollo",
     title: "GameDevs",
@@ -218,3 +205,15 @@ export const FLYER_DEFAULTS: Record<FlyerBrand, FlyerData> = {
     sponsors: [],
   },
 };
+
+/** The two events run under the Paraná Game Jam brand. They share its wordmark, palette and type; only the event logo and eyebrow change. */
+export const JAM_EDITIONS = {
+  gamejamplus: { label: "Game Jam Plus", eyebrow: JAM_FLYER_DATA.eyebrow, eventLogo: "/gamejamplus-logo.png" },
+  globaljam: { label: "Global Game Jam", eyebrow: "Global Game Jam", eventLogo: "/jam/ggj-logo.png" },
+} as const;
+export type JamEdition = keyof typeof JAM_EDITIONS;
+
+/** Which edition a flyer's data currently reflects. Anything but the Global Game Jam logo counts as Game Jam Plus. */
+export function jamEditionOf(data: Pick<FlyerData, "eventLogo">): JamEdition {
+  return data.eventLogo === JAM_EDITIONS.globaljam.eventLogo ? "globaljam" : "gamejamplus";
+}

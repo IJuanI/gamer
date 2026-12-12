@@ -13,6 +13,9 @@ import {
   BACKGROUNDS,
   EVENT_VARIANTS,
   FLYER_DEFAULTS,
+  JAM_EDITIONS,
+  jamEditionOf,
+  type JamEdition,
   FLYER_KINDS,
   INFOGRAPHIC_VARIANTS,
   MAX_SPONSORS,
@@ -227,6 +230,17 @@ function AdminFlyersContent() {
               onChange={(id) => pickBrand(id as FlyerBrand)}
             />
           </section>
+
+          {brand === "jam" && (
+            <section className="panel-clip border border-white/8 bg-[var(--background-elevated)] p-4 sm:p-6">
+              <h2 className="mb-4 font-azonix text-base text-white">Evento</h2>
+              <Chips
+                options={(Object.keys(JAM_EDITIONS) as JamEdition[]).map((id) => ({ id, label: JAM_EDITIONS[id].label }))}
+                value={jamEditionOf(data)}
+                onChange={(id) => setData((d) => ({ ...d, eyebrow: JAM_EDITIONS[id as JamEdition].eyebrow, eventLogo: JAM_EDITIONS[id as JamEdition].eventLogo }))}
+              />
+            </section>
+          )}
 
           <section className="panel-clip border border-white/8 bg-[var(--background-elevated)] p-4 sm:p-6">
             <h2 className="mb-4 font-azonix text-base text-white">Tipo</h2>
