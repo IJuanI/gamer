@@ -40,7 +40,7 @@ function tint(rgb: string, alpha: number): string {
 }
 
 /**
- * Jam-style event flyer, shared by Paraná Game Jam and Global Game Jam — a phone-first announcement, not a site recap.
+ * Jam-style event flyer, used by Paraná Game Jam (Game Jam Plus and Global Game Jam editions) — a phone-first announcement, not a site recap.
  * Big type, a dense field of motifs across the whole canvas, minimal copy.
  * The "clasico" background is this HUD field. Other backgrounds replace it with the shared patterns.
  * Colours come from the brand tokens and JAM_ARTWORK, so each variant keeps its own palette.
@@ -54,7 +54,7 @@ export function JamFlyer({
   eventLogo = "",
   sponsors = [],
 }: {
-  brandId?: Extract<FlyerBrand, "jam" | "globaljam">;
+  brandId?: Extract<FlyerBrand, "jam">;
   event: JamEvent;
   format: FlyerFormat;
   hidden?: FlyerHidden;
