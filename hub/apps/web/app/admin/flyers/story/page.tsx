@@ -41,7 +41,7 @@ import {
   type Direction,
   type TransitionId,
 } from "@/lib/story-transitions";
-import { BACKGROUNDS, FLYER_DEFAULTS, MAX_SPONSORS, type FlyerBackground, type FlyerFieldKey, type VenueData, type VenueMode } from "@/lib/flyer-kinds";
+import { BACKGROUNDS, FLYER_DEFAULTS, JAM_EDITIONS, jamEditionOf, MAX_SPONSORS, type JamEdition, type FlyerBackground, type FlyerFieldKey, type VenueData, type VenueMode } from "@/lib/flyer-kinds";
 import { useFitWidth } from "@/lib/use-fit-width";
 
 export const dynamic = "force-dynamic";
@@ -394,9 +394,18 @@ function StoryContent() {
             <Chips
               options={FLYER_BRAND_LIST.map((b) => ({ id: b.id, label: b.name }))}
               value={config.brand}
-              onChange={(id) => update({ brand: id as FlyerBrand })}
+              onChange={(id) => update({ brand: id as FlyerBrand, eventLogo: undefined })}
             />
           </Section>
+          {config.brand === "jam" && (
+            <Section title="Evento">
+              <Chips
+                options={(Object.keys(JAM_EDITIONS) as JamEdition[]).map((id) => ({ id, label: JAM_EDITIONS[id].label }))}
+                value={jamEditionOf({ eventLogo: config.eventLogo ?? FLYER_DEFAULTS.jam.eventLogo })}
+                onChange={(id) => update({ eventLogo: JAM_EDITIONS[id as JamEdition].eventLogo })}
+              />
+            </Section>
+          )}
 
           <Section title="Paneles">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
