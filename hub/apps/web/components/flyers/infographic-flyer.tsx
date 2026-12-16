@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { FlyerBrandTokens } from "@/lib/flyer-brands";
 import type { FlyerFormat } from "@/lib/flyer-formats";
-import { isFieldHidden, parseItems, type FlyerData, type FlyerHidden, type InfographicVariant } from "@/lib/flyer-kinds";
+import { isFieldHidden, isJamEditionEyebrow, parseItems, type FlyerData, type FlyerHidden, type InfographicVariant } from "@/lib/flyer-kinds";
 import { FlyerBackdrop, FlyerKeyframes } from "@/components/flyers/flyer-backdrop";
 import { Reveal } from "@/components/flyers/story-motion";
 import { EventLogoImg, SPONSOR_BLOCK, SPONSOR_H, SponsorStrip } from "@/components/flyers/brand-flyer";
@@ -48,7 +48,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
         <span className="font-semibold uppercase tracking-[0.25em]" style={{ fontSize: 26 * u, color: brand.accent }}>
           Infografía
         </span>
-        {shown("eyebrow") && data.eyebrow && (
+        {shown("eyebrow") && data.eyebrow && !(brand.id === "jam" && isJamEditionEyebrow(data.eyebrow)) && (
           <p className="font-bold uppercase tracking-[0.2em]" style={{ fontSize: 30 * u, color: brand.accent }}>{data.eyebrow}</p>
         )}
         {shown("title") && <h2 style={{ ...headline, fontSize: 96 * u }}>{data.title}</h2>}

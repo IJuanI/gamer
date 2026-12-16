@@ -89,8 +89,8 @@ export const FLYER_BRANDS: Record<FlyerBrand, FlyerBrandTokens> = {
     text: "#ffffff",
     muted: "#b6c2ff",
     titleFont: "sans",
-    logo: "/gamejamplus-logo.png",
-    logoAlt: "Game Jam Plus",
+    logo: "/jam/logo.svg",
+    logoAlt: "Paraná Game Jam",
     titleImage: "/jam/pgj-logo.png",
   },
 };
