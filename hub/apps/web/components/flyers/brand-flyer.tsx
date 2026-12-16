@@ -18,6 +18,7 @@ import {
   type FlyerKind,
   type SponsorLogo,
   type VenueData,
+  isJamEditionEyebrow,
 } from "@/lib/flyer-kinds";
 import { FlyerBackdrop, FlyerKeyframes } from "@/components/flyers/flyer-backdrop";
 import { Reveal } from "@/components/flyers/story-motion";
@@ -136,7 +137,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
     </Reveal>
   );
 
-  const eyebrowEl = shown("eyebrow") && eyebrow ? (
+  const eyebrowEl = shown("eyebrow") && eyebrow && !(brand.id === "jam" && isJamEditionEyebrow(eyebrow)) ? (
     <Reveal order={ORDER.eyebrow} u={u}>
       <p className="font-bold uppercase tracking-[0.2em]" style={{ fontSize: 34 * u, color: brand.accent }}>
         {eyebrow}

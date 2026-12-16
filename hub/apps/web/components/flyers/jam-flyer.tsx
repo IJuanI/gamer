@@ -14,6 +14,7 @@ import {
   type FlyerHidden,
   type SponsorLogo,
   type VenueData,
+  isJamEditionEyebrow,
 } from "@/lib/flyer-kinds";
 import { FlyerBackdrop } from "@/components/flyers/flyer-backdrop";
 import { Reveal } from "@/components/flyers/story-motion";
@@ -251,7 +252,7 @@ export function JamFlyer({
           {/* Group 2: date + lugar, kept close together, same horizontal span
               (grid, not flex, so both rows reliably share the width of the widest one) */}
           <div className="grid justify-items-stretch" style={{ rowGap: 18 * u }}>
-            {shown("eyebrow") && event.eyebrow && event.eyebrow !== defaults.eyebrow && (
+            {shown("eyebrow") && event.eyebrow && event.eyebrow !== defaults.eyebrow && !isJamEditionEyebrow(event.eyebrow) && (
               <Reveal order={2} u={u}>
                 <p className="font-semibold text-center uppercase tracking-[0.2em]" style={{ fontSize: 30 * u, color: brand.accent }}>
                   {event.eyebrow}

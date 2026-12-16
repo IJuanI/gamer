@@ -213,6 +213,12 @@ export const JAM_EDITIONS = {
 } as const;
 export type JamEdition = keyof typeof JAM_EDITIONS;
 
+/** The edition names are only data labels (they pick the event logo). They are never drawn as a heading. */
+export function isJamEditionEyebrow(text: string): boolean {
+  const t = text.trim();
+  return Object.values(JAM_EDITIONS).some((e) => e.eyebrow === t);
+}
+
 /** Which edition a flyer's data currently reflects. Anything but the Global Game Jam logo counts as Game Jam Plus. */
 export function jamEditionOf(data: Pick<FlyerData, "eventLogo">): JamEdition {
   return data.eventLogo === JAM_EDITIONS.globaljam.eventLogo ? "globaljam" : "gamejamplus";
