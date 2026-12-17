@@ -89,7 +89,10 @@ export interface InfoItem {
 export const DATE_FALLBACK = "Próximamente";
 
 export function variantEyebrow(data: FlyerData, variant: EventVariant): string {
-  return `${EVENT_VARIANTS[variant].prefix}${data.eyebrow}`;
+  // Edition names (Game Jam Plus / Global Game Jam) only pick the event logo, so they never lead the heading.
+  const base = isJamEditionEyebrow(data.eyebrow) ? "" : data.eyebrow;
+  const prefix = base ? EVENT_VARIANTS[variant].prefix : EVENT_VARIANTS[variant].prefix.replace(/ · $/, "");
+  return `${prefix}${base}`;
 }
 
 export function isFieldHidden(hidden: FlyerHidden, key: FlyerFieldKey): boolean {

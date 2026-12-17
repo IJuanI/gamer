@@ -51,7 +51,13 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
         {shown("eyebrow") && data.eyebrow && !(brand.id === "jam" && isJamEditionEyebrow(data.eyebrow)) && (
           <p className="font-bold uppercase tracking-[0.2em]" style={{ fontSize: 30 * u, color: brand.accent }}>{data.eyebrow}</p>
         )}
-        {shown("title") && <h2 style={{ ...headline, fontSize: 96 * u }}>{data.title}</h2>}
+        {shown("title") &&
+          (brand.titleImage ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={brand.titleImage} alt={data.title} style={{ width: "70%", height: "auto" }} />
+          ) : (
+            <h2 style={{ ...headline, fontSize: 96 * u }}>{data.title}</h2>
+          ))}
         {shown("subtitle") && (
           <p style={{ fontSize: 34 * u, lineHeight: 1.3, color: brand.muted, maxWidth: 800 * u }}>{data.subtitle}</p>
         )}
