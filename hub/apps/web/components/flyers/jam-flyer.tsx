@@ -174,7 +174,7 @@ export function JamFlyer({
         className="absolute grid"
         style={{
           top: safeZone.top,
-          bottom: (sponsorList.length > 0 ? SPONSOR_BLOCK * u : 0) + safeZone.bottom,
+          bottom: (sponsorList.length > 0 ? SPONSOR_BLOCK * u * (isSquare ? 0.75 : 1) : 0) + safeZone.bottom,
           left: safeZone.left,
           right: safeZone.right,
           gridTemplateRows: "1fr auto 1fr",
@@ -328,8 +328,8 @@ export function JamFlyer({
 
       {/* Sponsors: same centred footer strip as every other flyer type */}
       {sponsorList.length > 0 && (
-        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u }}>
-          <SponsorStrip sponsors={sponsorList} u={u} />
+        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u * (isSquare ? 0.75 : 1) }}>
+          <SponsorStrip sponsors={sponsorList} u={u * (isSquare ? 0.75 : 1)} />
         </div>
       )}
     </div>

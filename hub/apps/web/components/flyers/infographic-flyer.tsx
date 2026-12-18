@@ -29,8 +29,9 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
   const shown = (key: "eyebrow" | "title" | "subtitle" | "items" | "city") => !isFieldHidden(hidden, key);
   const items = shown("items") ? parseItems(data.itemsText) : [];
   const eventLogoEl = !isFieldHidden(hidden, "eventLogo") && data.eventLogo ? <EventLogoImg src={data.eventLogo} u={u} /> : null;
+  const sp = width === height ? 0.75 : 1;
   const sponsorsEl =
-    !isFieldHidden(hidden, "sponsors") && data.sponsors.length > 0 ? <SponsorStrip sponsors={data.sponsors} u={u} /> : null;
+    !isFieldHidden(hidden, "sponsors") && data.sponsors.length > 0 ? <SponsorStrip sponsors={data.sponsors} u={u * sp} /> : null;
 
   const headline: CSSProperties = {
     fontFamily: brand.titleFont === "azonix" ? "'Azonix', sans-serif" : "inherit",
@@ -161,7 +162,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
           left: safeZone.left,
           right: safeZone.right,
           gap: (width === height ? 20 : 48) * u,
-          paddingBottom: sponsorsEl ? SPONSOR_BLOCK * u : 0,
+          paddingBottom: sponsorsEl ? SPONSOR_BLOCK * u * sp : 0,
         }}
       >
         {header}
@@ -169,7 +170,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
         {footer}
       </div>
       {sponsorsEl && (
-        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u }}>
+        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u * sp }}>
           {sponsorsEl}
         </div>
       )}
