@@ -42,19 +42,16 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
 
   const header = (
     <Reveal order={0} u={u}>
-      <div className="flex flex-col items-center text-center" style={{ gap: 22 * u }}>
+      <div className="flex flex-col items-center text-center" style={{ gap: (width === height ? 12 : 22) * u }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={brand.logo} alt={brand.logoAlt} style={{ height: 96 * u, width: "auto" }} />
-        <span className="font-semibold uppercase tracking-[0.25em]" style={{ fontSize: 26 * u, color: brand.accent }}>
-          Infografía
-        </span>
+        <img src={brand.logo} alt={brand.logoAlt} style={{ height: 120 * u, width: "auto" }} />
         {shown("eyebrow") && data.eyebrow && !(brand.id === "jam" && isJamEditionEyebrow(data.eyebrow)) && (
           <p className="font-bold uppercase tracking-[0.2em]" style={{ fontSize: 30 * u, color: brand.accent }}>{data.eyebrow}</p>
         )}
         {shown("title") &&
           (brand.titleImage ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={brand.titleImage} alt={data.title} style={{ width: "70%", height: "auto" }} />
+            <img src={brand.titleImage} alt={data.title} style={{ width: width === height ? "44%" : "70%", height: "auto" }} />
           ) : (
             <h2 style={{ ...headline, fontSize: 96 * u }}>{data.title}</h2>
           ))}
@@ -163,7 +160,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
           bottom: safeZone.bottom,
           left: safeZone.left,
           right: safeZone.right,
-          gap: 48 * u,
+          gap: (width === height ? 20 : 48) * u,
           paddingBottom: sponsorsEl ? SPONSOR_BLOCK * u : 0,
         }}
       >

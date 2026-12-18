@@ -178,7 +178,7 @@ export function JamFlyer({
         className="absolute grid"
         style={{
           top: safeZone.top,
-          bottom: footerHeight + footerBottomMargin,
+          bottom: footerHeight * (isSquare ? 1.5 : 1) + footerBottomMargin,
           left: safeZone.left,
           right: safeZone.right,
           gridTemplateRows: "1fr auto 1fr",
@@ -192,7 +192,7 @@ export function JamFlyer({
               src={art.mark}
               alt=""
               style={{
-                width: 260 * u,
+                width: (isSquare ? 150 : 260) * u,
                 height: "auto",
                 transform: art.markRotate ? `rotate(${art.markRotate}deg)` : undefined,
                 transformOrigin: "85% 85%",
@@ -208,7 +208,7 @@ export function JamFlyer({
               <img
                 src={brand.titleImage}
                 alt={brand.name}
-                style={{ width: isSquare ? "72%" : "88%", height: "auto" }}
+                style={{ width: isSquare ? "52%" : "88%", height: "auto" }}
               />
             </Reveal>
           )}
