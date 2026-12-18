@@ -54,8 +54,8 @@ function withAccentFallback(text: string, brand: FlyerBrandTokens) {
 }
 
 /** Footer strip height and the bottom space the content keeps free for it, in design units. */
-export const SPONSOR_H = 56;
-export const SPONSOR_BLOCK = 84;
+export const SPONSOR_H = 104;
+export const SPONSOR_BLOCK = 140;
 
 /** Event logo for the upper-right corner. Sized by height, capped by width. */
 export function EventLogoImg({ src, u, alt = "Logo del evento" }: { src: string; u: number; alt?: string }) {
@@ -66,10 +66,10 @@ export function EventLogoImg({ src, u, alt = "Logo del evento" }: { src: string;
 /** Sponsor and organiser logos for the footer, in a single row. */
 export function SponsorStrip({ sponsors, u }: { sponsors: SponsorLogo[]; u: number }) {
   return (
-    <div className="flex items-center justify-center" style={{ gap: 40 * u, maxWidth: "100%" }}>
+    <div className="flex items-center justify-center" style={{ gap: 64 * u, maxWidth: "100%" }}>
       {sponsors.slice(0, MAX_SPONSORS).map((s, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={`${s.name}-${i}`} src={s.src} alt={s.name} style={{ height: 44 * u, width: "auto", maxWidth: 200 * u, objectFit: "contain" }} />
+        <img key={`${s.name}-${i}`} src={s.src} alt={s.name} style={{ height: 96 * u, width: "auto", maxWidth: 380 * u, objectFit: "contain" }} />
       ))}
     </div>
   );
@@ -115,7 +115,8 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
   const kindLabel = kind === "event" ? "Evento" : kind === "teaser" ? "Anotá la fecha" : "Cuenta regresiva";
 
   const eventLogoEl = shown("eventLogo") && data.eventLogo ? <EventLogoImg src={data.eventLogo} u={u} /> : null;
-  const sponsorsEl = shown("sponsors") && data.sponsors.length > 0 ? <SponsorStrip sponsors={data.sponsors} u={u} /> : null;
+  const sp = isSquare ? 0.75 : 1; // sponsors a bit smaller in the square format
+  const sponsorsEl = shown("sponsors") && data.sponsors.length > 0 ? <SponsorStrip sponsors={data.sponsors} u={u * sp} /> : null;
 
   const logo = (
     <Reveal order={ORDER.logo} u={u}>
@@ -184,7 +185,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
           style={{
             borderRadius: 4 * u,
             border: `${1 * u}px solid ${brand.accent}55`,
-            padding: isImage ? `${28 * u}px ${44 * u}px` : `${12 * u}px ${24 * u}px`,
+            padding: isImage ? `${(isSquare ? 14 : 28) * u}px ${44 * u}px` : `${12 * u}px ${24 * u}px`,
             backgroundColor: "rgba(0,0,0,0.25)",
             ...extra,
           }}
@@ -222,11 +223,11 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
           {eventLogoEl}
         </div>
       )}
-      <div className="absolute" style={{ top: safeZone.top, bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, paddingBottom: sponsorsEl ? SPONSOR_BLOCK * u : 0 }}>
+      <div className="absolute" style={{ top: safeZone.top, bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, paddingBottom: sponsorsEl ? SPONSOR_BLOCK * u * sp : 0 }}>
         {content}
       </div>
       {sponsorsEl && (
-        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u }}>
+        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u * sp }}>
           {sponsorsEl}
         </div>
       )}
@@ -241,7 +242,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
           {logo}
           {kindTag}
         </div>
-        <div className="flex flex-col items-center" style={{ gap: 22 * u }}>
+        <div className="flex flex-col items-center" style={{ gap: (isSquare ? 14 : 22) * u }}>
           {eyebrowEl}
           {titleEl}
           {subtitleEl}
@@ -275,7 +276,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
           {logo}
           {kindTag}
         </div>
-        <div className="flex flex-col items-center" style={{ gap: 22 * u }}>
+        <div className="flex flex-col items-center" style={{ gap: (isSquare ? 14 : 22) * u }}>
           {eyebrowEl}
           {titleEl}
           {subtitleEl}
@@ -296,7 +297,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
           {logo}
           {kindTag}
         </div>
-        <div className="flex flex-col items-start" style={{ gap: 22 * u }}>
+        <div className="flex flex-col items-start" style={{ gap: (isSquare ? 14 : 22) * u }}>
           {eyebrowEl}
           <div style={{ width: 160 * u, height: 4 * u, backgroundColor: brand.accent }} />
           {shown("title") && (
@@ -312,7 +313,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
           {subtitleEl && <div style={{ maxWidth: 760 * u }}>{subtitleEl}</div>}
         </div>
         <div className="flex flex-col items-start" style={{ gap: 22 * u, borderLeft: `${6 * u}px solid ${brand.accentAlt}`, paddingLeft: 32 * u }}>
-          {dateEl(88, brand.text, { whiteSpace: "normal" })}
+          {dateEl(isSquare ? 68 : 88, brand.text, { whiteSpace: "normal" })}
           {venueEl(38)}
           {cityEl}
         </div>
@@ -329,7 +330,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
           {logo}
           {kindTag}
         </div>
-        <div className="flex flex-col items-center" style={{ gap: 22 * u }}>
+        <div className="flex flex-col items-center" style={{ gap: (isSquare ? 14 : 22) * u }}>
           {eyebrowEl}
           {titleEl}
           {subtitleEl}
@@ -341,14 +342,14 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
               style={{ border: `${3 * u}px solid ${brand.accent}`, borderRadius: 20 * u, backgroundColor: "rgba(0,0,0,0.35)" }}
             >
               {showDate && (
-                <div className="flex flex-1 flex-col items-center justify-center" style={{ gap: 12 * u, padding: `${(isSquare ? 22 : 40) * u}px ${28 * u}px` }}>
+                <div className="flex flex-1 flex-col items-center justify-center" style={{ gap: 12 * u, padding: `${(height <= 1350 ? 22 : 40) * u}px ${28 * u}px` }}>
                   <span className="font-semibold uppercase tracking-[0.25em]" style={{ fontSize: 24 * u, color: brand.accent }}>Fecha</span>
                   {dateEl(isSquare ? 64 : 80)}
                 </div>
               )}
               {showDate && showVenue && <div style={{ borderTop: `${3 * u}px dashed ${brand.accent}88` }} />}
               {showVenue && (
-                <div className="flex flex-1 flex-col items-center justify-center" style={{ gap: 14 * u, padding: `${(isSquare ? 22 : 40) * u}px ${28 * u}px` }}>
+                <div className="flex flex-1 flex-col items-center justify-center" style={{ gap: 14 * u, padding: `${(height <= 1350 ? 22 : 40) * u}px ${28 * u}px` }}>
                   <span className="font-semibold uppercase tracking-[0.25em]" style={{ fontSize: 24 * u, color: brand.accent }}>Lugar</span>
                   {venueEl(40)}
                 </div>
@@ -408,12 +409,12 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
         {logo}
         {kindTag}
       </div>
-      <div className="flex flex-col items-center" style={{ gap: 22 * u }}>
+      <div className="flex flex-col items-center" style={{ gap: (isSquare ? 14 : 22) * u }}>
         {eyebrowEl}
         {titleEl}
         {subtitleEl}
       </div>
-      <div className="flex flex-col items-center" style={{ gap: 22 * u }}>
+      <div className="flex flex-col items-center" style={{ gap: (isSquare ? 14 : 22) * u }}>
         {dateEl(64, brand.text)}
         {venueEl(38)}
         {cityEl}
