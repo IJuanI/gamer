@@ -18,6 +18,7 @@ import {
 } from "@/lib/flyer-kinds";
 import { FlyerBackdrop } from "@/components/flyers/flyer-backdrop";
 import { Reveal } from "@/components/flyers/story-motion";
+import { SPONSOR_BLOCK, SPONSOR_H, SponsorStrip } from "@/components/flyers/brand-flyer";
 
 /** The Jam-style event data. The venue is an object so it can be a MiradorTEC logo, text or an upload. */
 export interface JamEvent {
@@ -76,8 +77,6 @@ export function JamFlyer({
   const shown = (key: keyof FlyerHidden) => !isFieldHidden(hidden, key);
   const eventLogoShown = shown("eventLogo") && eventLogo !== "";
   const sponsorList = shown("sponsors") ? sponsors.slice(0, MAX_SPONSORS) : [];
-  const sponsorRow = sponsorList.length > 2;
-  const [sponsorA, sponsorB] = sponsorRow ? [] : sponsorList;
   const [heroLine1, heroLine2] = heroLines(event.heroText);
   const showVenue = shown("venue") && venueShown(event.venue);
   const isSquare = format.id === "whatsapp-status";
@@ -85,9 +84,6 @@ export function JamFlyer({
   const moveUp = height * 0.05; // shift everything but the gamepad mark & gamedevs mark up 5%
   const moveDown = height * 0.02; // then nudge title + content back down a touch
   const contentShift = moveDown - moveUp;
-  const footerHeight = 110 * u * 0.3 + moveUp;
-  const footerBottomMargin = 64 * u; // independent bottom margin for just the footer mark
-  const footerLeftMargin = 90 * u; // independent left margin for just the footer mark
   const isImageVenue = event.venue.mode === "mirador" || event.venue.mode === "logo";
   // The Jam wordmark stands in for the title only while the title is still the default; edited titles are drawn as text.
   const titleIsDefault = event.title.trim() === defaults.title;
@@ -178,7 +174,7 @@ export function JamFlyer({
         className="absolute grid"
         style={{
           top: safeZone.top,
-          bottom: footerHeight * (isSquare ? 1.5 : 1) + footerBottomMargin,
+          bottom: (sponsorList.length > 0 ? SPONSOR_BLOCK * u : 0) + safeZone.bottom,
           left: safeZone.left,
           right: safeZone.right,
           gridTemplateRows: "1fr auto 1fr",
@@ -313,23 +309,6 @@ export function JamFlyer({
         </div>
       </div>
 
-      {/* Sponsor slot 1, bottom-left, pinned with its own small margin */}
-      {sponsorA && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={sponsorA.src}
-          alt={sponsorA.name}
-          className="absolute"
-          style={{
-            left: safeZone.left + footerLeftMargin,
-            bottom: footerBottomMargin,
-            height: footerHeight,
-            width: "auto",
-            filter: "drop-shadow(0 0 18px rgba(0,0,0,0.45))",
-          }}
-        />
-      )}
-
       {/* Event logo, upper right corner */}
       {eventLogoShown && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -347,52 +326,10 @@ export function JamFlyer({
         />
       )}
 
-      {/* Sponsor slot 2, bottom right, to the right of slot 1 */}
-      {sponsorB && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={sponsorB.src}
-          alt={sponsorB.name}
-          className="absolute"
-          style={{
-            right: safeZone.right + footerLeftMargin * 0.5,
-            bottom: footerBottomMargin - footerHeight * 0.25,
-            height: footerHeight * 1.5,
-            width: "auto",
-            opacity: 0.6,
-            filter: "drop-shadow(0 0 18px rgba(0,0,0,0.45))",
-          }}
-        />
-      )}
-
-      {/* Three or more sponsors: one centred row across the footer, between the same margins */}
-      {sponsorRow && (
-        <div
-          className="absolute flex items-center justify-center"
-          style={{
-            left: safeZone.left + footerLeftMargin,
-            right: safeZone.right + footerLeftMargin * 0.5,
-            bottom: footerBottomMargin,
-            height: footerHeight,
-            gap: 48 * u,
-          }}
-        >
-          {sponsorList.map((s, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={`${s.name}-${i}`}
-              src={s.src}
-              alt={s.name}
-              style={{
-                height: "100%",
-                width: "auto",
-                minWidth: 0,
-                maxWidth: `${(width - 2 * footerLeftMargin - 48 * u * (sponsorList.length - 1)) / sponsorList.length}px`,
-                objectFit: "contain",
-                filter: "drop-shadow(0 0 18px rgba(0,0,0,0.45))",
-              }}
-            />
-          ))}
+      {/* Sponsors: same centred footer strip as every other flyer type */}
+      {sponsorList.length > 0 && (
+        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u }}>
+          <SponsorStrip sponsors={sponsorList} u={u} />
         </div>
       )}
     </div>
