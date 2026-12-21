@@ -11,6 +11,7 @@ import { PanelLoop, StoryPlayer, panelFlyerData, type SharedLogos } from "@/comp
 import { FLYER_BRAND_LIST, FLYER_BRANDS, type FlyerBrand } from "@/lib/flyer-brands";
 import { FLYER_FORMATS } from "@/lib/flyer-formats";
 import { decodeAudioFile, findBeats, type BeatAnalysis } from "@/lib/audio-beats";
+import { loadTrack, saveTrack } from "@/lib/story-track-store";
 import { exportStoryVideo, videoExportSupported } from "@/lib/export-video";
 import {
   CONTENT_OPTIONS,
@@ -99,7 +100,7 @@ function loadStoryConfig(): StoryConfig | null {
     const raw = window.localStorage.getItem(STORY_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StoryConfig;
-    return parsed && Array.isArray(parsed.panels) && parsed.brand ? parsed : null;
+    return parsed && Array.isArray(parsed.panels) && parsed.brand ? { ...DEFAULT_STORY, ...parsed } : null;
   } catch {
     return null;
   }
@@ -158,10 +159,15 @@ function StoryContent() {
   // Load the default track once on mount. It starts at 44.5 s (set in DEFAULT_STORY).
   useEffect(() => {
     let cancelled = false;
-    fetch("/story/default-music.mp4")
-      .then((r) => (r.ok ? r.blob() : null))
-      .then((blob) => {
-        if (blob && !cancelled) void handleAudio(new File([blob], "default-music.mp4", { type: "video/mp4" }));
+    loadTrack()
+      .then(async (saved) => {
+        if (saved) return saved;
+        const r = await fetch("/story/default-music.mp4");
+        const blob = r.ok ? await r.blob() : null;
+        return blob ? new File([blob], "default-music.mp4", { type: "video/mp4" }) : null;
+      })
+      .then((file) => {
+        if (file && !cancelled) void handleAudio(file, false);
       })
       .catch(() => {
         // No default track. The user can still pick one.
@@ -265,8 +271,9 @@ function StoryContent() {
     }));
   }
 
-  async function handleAudio(file: File | undefined) {
+  async function handleAudio(file: File | undefined, remember = true) {
     if (!file) return;
+    if (remember) void saveTrack(file);
     setPlaying(false);
     setAudioError(null);
     setAnalyzing(true);

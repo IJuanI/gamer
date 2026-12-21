@@ -113,11 +113,21 @@ export async function exportStoryVideo(opts: VideoExportOptions): Promise<Blob> 
   }
 
   await document.fonts.ready;
+  const flatCanvas = document.createElement("canvas");
+  flatCanvas.width = width;
+  flatCanvas.height = height;
+  const flat = flatCanvas.getContext("2d", { alpha: false })!;
+  const backdrop = "#05060d";
   const frameUs = 1e6 / fps;
   for (let i = 0; i < frameCount; i++) {
     const node = await opts.renderAt((i * 1000) / fps);
-    const canvas = await toCanvas(node, { width, height, pixelRatio: 1, cacheBust: false });
-    const frame = new VideoFrame(canvas, { timestamp: Math.round(i * frameUs), duration: Math.round(frameUs) });
+    const shot = await toCanvas(node, { width, height, pixelRatio: 1, cacheBust: false });
+    // VP9 has no alpha. Transparent pixels (a panel still fading in) would decode as green,
+    // so flatten every frame onto an opaque backdrop first.
+    flat.fillStyle = backdrop;
+    flat.fillRect(0, 0, width, height);
+    flat.drawImage(shot, 0, 0, width, height);
+    const frame = new VideoFrame(flatCanvas, { timestamp: Math.round(i * frameUs), duration: Math.round(frameUs), alpha: "discard" });
     videoEncoder.encode(frame, { keyFrame: i % (fps * 2) === 0 });
     frame.close();
     // Keep the encoder queue short so memory stays bounded.
