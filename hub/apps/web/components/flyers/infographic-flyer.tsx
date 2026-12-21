@@ -6,7 +6,7 @@ import type { FlyerFormat } from "@/lib/flyer-formats";
 import { isFieldHidden, isJamEditionEyebrow, parseItems, type FlyerData, type FlyerHidden, type InfographicVariant } from "@/lib/flyer-kinds";
 import { FlyerBackdrop, FlyerKeyframes } from "@/components/flyers/flyer-backdrop";
 import { Reveal } from "@/components/flyers/story-motion";
-import { EventLogoImg, SPONSOR_BLOCK, SPONSOR_H, SponsorStrip } from "@/components/flyers/brand-flyer";
+import { EventLogoImg, SPONSOR_BLOCK, SponsorFooter, SponsorStrip, SubtitleBlock } from "@/components/flyers/brand-flyer";
 
 interface InfographicFlyerProps {
   brand: FlyerBrandTokens;
@@ -29,7 +29,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
   const shown = (key: "eyebrow" | "title" | "subtitle" | "items" | "city") => !isFieldHidden(hidden, key);
   const items = shown("items") ? parseItems(data.itemsText) : [];
   const eventLogoEl = !isFieldHidden(hidden, "eventLogo") && data.eventLogo ? <EventLogoImg src={data.eventLogo} u={u} /> : null;
-  const sp = width === height ? 0.75 : 1;
+  const sp = width === height ? 0.62 : 1;
   const sponsorsEl =
     !isFieldHidden(hidden, "sponsors") && data.sponsors.length > 0 ? <SponsorStrip sponsors={data.sponsors} u={u * sp} /> : null;
 
@@ -45,19 +45,19 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
     <Reveal order={0} u={u}>
       <div className="flex flex-col items-center text-center" style={{ gap: (width === height ? 12 : 22) * u }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={brand.logo} alt={brand.logoAlt} style={{ height: 120 * u, width: "auto" }} />
+        <img src={brand.logo} alt={brand.logoAlt} style={{ height: (width === height ? 120 : height < 1500 ? 90 : 120) * u, width: "auto" }} />
         {shown("eyebrow") && data.eyebrow && !(brand.id === "jam" && isJamEditionEyebrow(data.eyebrow)) && (
           <p className="font-bold uppercase tracking-[0.2em]" style={{ fontSize: 30 * u, color: brand.accent }}>{data.eyebrow}</p>
         )}
         {shown("title") &&
           (brand.titleImage ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={brand.titleImage} alt={data.title} style={{ width: width === height ? "44%" : "70%", height: "auto" }} />
+            <img src={brand.titleImage} alt={data.title} style={{ width: width === height ? "44%" : height < 1500 ? "56%" : "70%", height: "auto" }} />
           ) : (
             <h2 style={{ ...headline, fontSize: 96 * u }}>{data.title}</h2>
           ))}
         {shown("subtitle") && (
-          <p style={{ fontSize: 34 * u, lineHeight: 1.3, color: brand.muted, maxWidth: 800 * u }}>{data.subtitle}</p>
+          <SubtitleBlock text={data.subtitle} brand={brand} u={u} scale={width === height ? 0.62 : 0.9} />
         )}
       </div>
     </Reveal>
@@ -73,7 +73,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
         border: `${2 * u}px solid ${brand.accent}66`,
         borderRadius: 16 * u,
         backgroundColor: "rgba(0,0,0,0.35)",
-        padding: `${28 * u}px ${30 * u}px`,
+        padding: `${(width === height ? 16 : 28) * u}px ${30 * u}px`,
         ...extra,
       }}
     >
@@ -85,7 +85,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
 
   if (variant === "tarjetas") {
     body = (
-      <div className="grid grid-cols-2" style={{ gap: 22 * u }}>
+      <div className="grid grid-cols-2" style={{ gap: (width === height ? 14 : 22) * u }}>
         {items.map((item, i) => (
           <Reveal key={`${item.label}-${i}`} order={i + 1} u={u}>
             {card(
@@ -108,9 +108,9 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
                 <div style={{ width: 22 * u, height: 22 * u, borderRadius: 9999, backgroundColor: brand.accent, marginTop: 10 * u }} />
                 {i < items.length - 1 && <div style={{ flex: 1, width: 3 * u, backgroundColor: `${brand.accent}55` }} />}
               </div>
-              <div style={{ paddingBottom: 36 * u, textAlign: "left" }}>
+              <div style={{ paddingBottom: (width === height ? 6 : height < 2000 ? 18 : 36) * u, textAlign: "left" }}>
                 <p className="font-semibold uppercase tracking-[0.15em]" style={{ fontSize: 26 * u, color: brand.accent }}>{item.label}</p>
-                <p className="font-bold" style={{ fontSize: 58 * u, color: brand.text, marginTop: 6 * u }}>{item.value}</p>
+                <p className="font-bold" style={{ fontSize: (width === height ? 36 : height < 2000 ? 48 : 58) * u, color: brand.text, marginTop: 2 * u }}>{item.value}</p>
               </div>
             </div>
           </Reveal>
@@ -161,7 +161,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
           bottom: safeZone.bottom,
           left: safeZone.left,
           right: safeZone.right,
-          gap: (width === height ? 20 : 48) * u,
+          gap: (width === height ? 20 : height < 2000 ? 28 : 48) * u,
           paddingBottom: sponsorsEl ? SPONSOR_BLOCK * u * sp : 0,
         }}
       >
@@ -170,9 +170,9 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
         {footer}
       </div>
       {sponsorsEl && (
-        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u * sp }}>
+        <SponsorFooter u={u * sp} safeBottom={safeZone.bottom}>
           {sponsorsEl}
-        </div>
+        </SponsorFooter>
       )}
     </div>
   );

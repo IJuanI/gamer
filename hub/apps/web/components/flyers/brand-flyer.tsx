@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import type { FlyerBrandTokens } from "@/lib/flyer-brands";
+import { JAM_ARTWORK, type FlyerBrandTokens } from "@/lib/flyer-brands";
 import type { FlyerFormat } from "@/lib/flyer-formats";
 import {
   countdownParts,
@@ -54,8 +54,8 @@ function withAccentFallback(text: string, brand: FlyerBrandTokens) {
 }
 
 /** Footer strip height and the bottom space the content keeps free for it, in design units. */
-export const SPONSOR_H = 104;
-export const SPONSOR_BLOCK = 140;
+export const SPONSOR_H = 150;
+export const SPONSOR_BLOCK = 176;
 
 /** Event logo for the upper-right corner. Sized by height, capped by width. */
 export function EventLogoImg({ src, u, alt = "Logo del evento" }: { src: string; u: number; alt?: string }) {
@@ -63,13 +63,52 @@ export function EventLogoImg({ src, u, alt = "Logo del evento" }: { src: string;
   return <img src={src} alt={alt} style={{ height: 120 * u, width: "auto", maxWidth: 240 * u, objectFit: "contain" }} />;
 }
 
+/**
+ * Footer band for sponsor logos. It runs edge to edge down to the canvas bottom, with a divider on top,
+ * and keeps the logos themselves inside the safe zone. `u` already includes the square-format factor.
+ */
+export function SponsorFooter({ children, u, safeBottom }: { children: ReactNode; u: number; safeBottom: number }) {
+  return (
+    <div
+      className="absolute flex items-center justify-center"
+      style={{
+        left: 0,
+        right: 0,
+        bottom: 0,
+        height: SPONSOR_H * u + safeBottom,
+        paddingBottom: safeBottom,
+        borderTop: `${2 * u}px solid rgba(255,255,255,0.14)`,
+        background: "linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.25))",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Subtitle in the Evento format: the first sentence small, the rest larger below it.
+ * Every flyer type uses it, so the copy reads the same everywhere.
+ */
+export function SubtitleBlock({ text, brand, u, scale = 1 }: { text: string; brand: FlyerBrandTokens; u: number; scale?: number }) {
+  const cut = text.indexOf(". ");
+  const [line1, line2] = cut === -1 ? [text, ""] : [text.slice(0, cut + 1), text.slice(cut + 2)];
+  const color = brand.id === "jam" ? JAM_ARTWORK.jam.body : brand.muted;
+  return (
+    <div style={{ maxWidth: 900 * u }}>
+      <p className="font-medium" style={{ fontSize: 30 * u * scale, lineHeight: 1.3, color }}>{line1}</p>
+      {line2 && <p className="mt-[1%] font-medium" style={{ fontSize: 46 * u * scale, lineHeight: 1.3, color }}>{line2}</p>}
+    </div>
+  );
+}
+
 /** Sponsor and organiser logos for the footer, in a single row. */
 export function SponsorStrip({ sponsors, u }: { sponsors: SponsorLogo[]; u: number }) {
   return (
-    <div className="flex items-center justify-center" style={{ gap: 64 * u, maxWidth: "100%" }}>
+    <div className="flex items-center justify-center" style={{ gap: 72 * u, maxWidth: "100%" }}>
       {sponsors.slice(0, MAX_SPONSORS).map((s, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={`${s.name}-${i}`} src={s.src} alt={s.name} style={{ height: 96 * u, width: "auto", maxWidth: 380 * u, objectFit: "contain" }} />
+        <img key={`${s.name}-${i}`} src={s.src} alt={s.name} style={{ height: 120 * u, width: "auto", maxWidth: 420 * u, objectFit: "contain" }} />
       ))}
     </div>
   );
@@ -115,7 +154,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
   const kindLabel = kind === "event" ? "Evento" : kind === "teaser" ? "Anotá la fecha" : "Cuenta regresiva";
 
   const eventLogoEl = shown("eventLogo") && data.eventLogo ? <EventLogoImg src={data.eventLogo} u={u} /> : null;
-  const sp = isSquare ? 0.75 : 1; // sponsors a bit smaller in the square format
+  const sp = isSquare ? 0.62 : 1; // sponsors a bit smaller in the square format
   const sponsorsEl = shown("sponsors") && data.sponsors.length > 0 ? <SponsorStrip sponsors={data.sponsors} u={u * sp} /> : null;
 
   const logo = (
@@ -160,7 +199,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
 
   const subtitleEl = shown("subtitle") ? (
     <Reveal order={ORDER.subtitle} u={u}>
-      <p style={{ fontSize: (isSquare ? 32 : 40) * u, lineHeight: 1.3, color: brand.muted, maxWidth: 820 * u, textWrap: "balance" }}>{data.subtitle}</p>
+      <SubtitleBlock text={data.subtitle} brand={brand} u={u} scale={isSquare ? 0.62 : height < 1500 ? 0.8 : 1} />
     </Reveal>
   ) : null;
 
@@ -227,9 +266,9 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
         {content}
       </div>
       {sponsorsEl && (
-        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u * sp }}>
+        <SponsorFooter u={u * sp} safeBottom={safeZone.bottom}>
           {sponsorsEl}
-        </div>
+        </SponsorFooter>
       )}
     </div>
   );
