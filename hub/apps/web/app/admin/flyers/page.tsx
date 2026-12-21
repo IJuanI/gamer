@@ -237,7 +237,7 @@ function AdminFlyersContent() {
               <Chips
                 options={(Object.keys(JAM_EDITIONS) as JamEdition[]).map((id) => ({ id, label: JAM_EDITIONS[id].label }))}
                 value={jamEditionOf(data)}
-                onChange={(id) => setData((d) => ({ ...d, eyebrow: JAM_EDITIONS[id as JamEdition].eyebrow, eventLogo: JAM_EDITIONS[id as JamEdition].eventLogo }))}
+                onChange={(id) => setData((d) => ({ ...d, ...JAM_EDITIONS[id as JamEdition].data, eyebrow: JAM_EDITIONS[id as JamEdition].eyebrow, eventLogo: JAM_EDITIONS[id as JamEdition].eventLogo }))}
               />
             </section>
           )}
