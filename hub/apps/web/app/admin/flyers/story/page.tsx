@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowLeftRight, ArrowUp, Download, Eye, EyeOff, Pause, Play, Plus, Trash2, Upload } from "lucide-react";
 import { Role } from "@gamer/shared";
 import { useAuth } from "@/components/auth-provider";
-import { PanelLoop, StoryPlayer, type SharedLogos } from "@/components/flyers/story-player";
+import { PanelLoop, StoryPlayer, panelFlyerData, type SharedLogos } from "@/components/flyers/story-player";
 import { FLYER_BRAND_LIST, FLYER_BRANDS, type FlyerBrand } from "@/lib/flyer-brands";
 import { FLYER_FORMATS } from "@/lib/flyer-formats";
 import { decodeAudioFile, findBeats, type BeatAnalysis } from "@/lib/audio-beats";
@@ -776,6 +776,7 @@ function PanelCard({
   /** Viewport y after stacking, or undefined before the page has reported this preview. */
   floatTop: number | undefined;
 }) {
+  const defaults = panelFlyerData(brand, { ...panel, text: undefined, background: undefined }, logos);
   const venue: VenueData = panel.text?.venue ?? FLYER_DEFAULTS[brand].venue;
   const setVenue = (patch: Partial<VenueData>) =>
     onChange({ text: { ...panel.text, venue: { ...venue, ...patch } } });
@@ -928,7 +929,7 @@ function PanelCard({
               </span>
               <input
                 value={panel.text?.[key] ?? ""}
-                placeholder={FLYER_DEFAULTS[brand][key]}
+                placeholder={defaults[key]}
                 onChange={(e) => onChange({ text: { ...panel.text, [key]: e.target.value } })}
                 className="mt-1 min-h-11 w-full rounded-md border border-white/10 bg-[#0e0e18] px-3 py-2 text-base text-white outline-none placeholder:text-white/30 focus:border-[var(--gamer-purple)] sm:text-sm"
               />
@@ -943,7 +944,7 @@ function PanelCard({
             </span>
             <textarea
               rows={8}
-              value={panel.text?.scheduleText ?? FLYER_DEFAULTS[brand].scheduleText}
+              value={panel.text?.scheduleText ?? defaults.scheduleText}
               onChange={(e) => onChange({ text: { ...panel.text, scheduleText: e.target.value } })}
               className="mt-1 w-full rounded-md border border-white/10 bg-[#0e0e18] px-3 py-2 text-base text-white outline-none focus:border-[var(--gamer-purple)] sm:text-sm"
             />

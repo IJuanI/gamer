@@ -5,7 +5,7 @@ import { Flyer } from "@/components/flyers/flyer";
 import { StoryMotionContext, type StoryMotion } from "@/components/flyers/story-motion";
 import type { FlyerBrand } from "@/lib/flyer-brands";
 import { FLYER_FORMATS } from "@/lib/flyer-formats";
-import { FLYER_DEFAULTS, type FlyerData } from "@/lib/flyer-kinds";
+import { FLYER_DEFAULTS, JAM_EDITIONS, jamEditionOf, type FlyerData } from "@/lib/flyer-kinds";
 import { CONTENT_OPTIONS, frameAt, MIN_PANEL_MS, type EffectId, type StoryConfig, type StoryPanel, type Timeline } from "@/lib/story-model";
 import { transitionStyles } from "@/lib/story-transitions";
 
@@ -211,8 +211,12 @@ export type SharedLogos = Pick<StoryConfig, "eventLogo" | "sponsors">;
 
 /** Brand defaults, with the video's logos and this panel's own text and background laid over them. */
 export function panelFlyerData(brand: FlyerBrand, panel: StoryPanel, logos: SharedLogos = {}): FlyerData {
+  const base = FLYER_DEFAULTS[brand];
+  // The Jam editions carry their own date, countdown, items, schedule and sponsors.
+  const edition = brand === "jam" ? JAM_EDITIONS[jamEditionOf({ eventLogo: logos.eventLogo ?? base.eventLogo })].data : {};
   return {
-    ...FLYER_DEFAULTS[brand],
+    ...base,
+    ...edition,
     ...(logos.eventLogo !== undefined ? { eventLogo: logos.eventLogo } : {}),
     ...(logos.sponsors !== undefined ? { sponsors: logos.sponsors } : {}),
     ...panel.text,
