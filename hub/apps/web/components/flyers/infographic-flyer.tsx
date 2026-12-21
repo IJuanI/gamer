@@ -108,9 +108,9 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
                 <div style={{ width: 22 * u, height: 22 * u, borderRadius: 9999, backgroundColor: brand.accent, marginTop: 10 * u }} />
                 {i < items.length - 1 && <div style={{ flex: 1, width: 3 * u, backgroundColor: `${brand.accent}55` }} />}
               </div>
-              <div style={{ paddingBottom: (width === height ? 6 : height < 2000 ? 18 : 36) * u, textAlign: "left" }}>
-                <p className="font-semibold uppercase tracking-[0.15em]" style={{ fontSize: (width === height ? 32 : 26) * u, color: brand.accent }}>{item.label}</p>
-                <p className="font-bold" style={{ fontSize: (width === height ? 44 : height < 2000 ? 48 : 58) * u, color: brand.text, marginTop: 2 * u }}>{item.value}</p>
+              <div style={{ paddingBottom: (width === height ? 10 : height < 2000 ? 18 : 36) * u, textAlign: "left" }}>
+                <p className="font-semibold uppercase tracking-[0.15em]" style={{ fontSize: (width === height ? 34 : 26) * u, color: brand.accent }}>{item.label}</p>
+                <p className="font-bold" style={{ fontSize: (width === height ? 48 : height < 2000 ? 48 : 58) * u, color: brand.text, marginTop: 2 * u }}>{item.value}</p>
               </div>
             </div>
           </Reveal>
@@ -155,7 +155,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
         </div>
       )}
       <div
-        className="absolute flex flex-col justify-between"
+        className={`absolute flex flex-col ${width === height ? "justify-evenly" : "justify-between"}`}
         style={{
           top: safeZone.top,
           bottom: safeZone.bottom,

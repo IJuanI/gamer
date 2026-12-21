@@ -303,7 +303,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
   if (kind === "teaser") {
     const teaserSize = (isSquare ? 1.05 : 1) * (dateEmpty ? (brand.titleFont === "azonix" ? 76 : 92) : brand.id === "jam" ? 84 : 96);
     return frame(
-      <div className="flex h-full flex-col items-center justify-between text-center">
+      <div className={`flex h-full flex-col items-center ${isSquare ? "justify-evenly" : "justify-between"} text-center`}>
         <div className="flex flex-col items-center" style={{ gap: 28 * u }}>
           {logo}
           {kindTag}
