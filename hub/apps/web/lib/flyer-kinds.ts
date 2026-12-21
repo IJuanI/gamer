@@ -253,8 +253,31 @@ export const FLYER_DEFAULTS: Record<FlyerBrand, FlyerData> = {
 
 /** The two events run under the Paraná Game Jam brand. They share its wordmark, palette and type; only the event logo and eyebrow change. */
 export const JAM_EDITIONS = {
-  gamejamplus: { label: "Game Jam Plus", eyebrow: JAM_FLYER_DATA.eyebrow, eventLogo: "/gamejamplus-logo.png" },
-  globaljam: { label: "Global Game Jam", eyebrow: "Global Game Jam", eventLogo: "/jam/ggj-logo.png" },
+  gamejamplus: {
+    label: "Game Jam Plus",
+    eyebrow: JAM_FLYER_DATA.eyebrow,
+    eventLogo: "/gamejamplus-logo.png",
+    data: {
+      dateText: JAM_FLYER_DATA.dateRange,
+      countdownTo: "2026-10-16T17:00:00-03:00",
+      itemsText: "Precio | A definir\nHorario | A definir\nCupos | 0/0\nParticipantes | 0",
+      scheduleText:
+        "Viernes | 18:00 | Acreditación y bienvenida\nViernes | 19:00 | Apertura y tema de la jam\nSábado | 10:00 | Mentorías\nSábado | 20:00 | Cena\nDomingo | 16:00 | Entrega de juegos\nDomingo | 18:00 | Premiación",
+    },
+  },
+  globaljam: {
+    label: "Global Game Jam",
+    eyebrow: "Global Game Jam",
+    eventLogo: "/jam/ggj-logo.png",
+    // Real 2027 data. Applied to the flyer when this edition is picked.
+    data: {
+      dateText: "29 AL 31 DE ENERO",
+      countdownTo: "2027-01-29T17:00:00-03:00",
+      itemsText: "Precio | Gratis\nModalidad | Mixto\nSede | MiradorTEC\nInscripción | paranagamejam.com.ar/registro",
+      scheduleText:
+        "Viernes | 17:00 | Apertura y keynote\nViernes | 17:30 | Brainstorming\nViernes | 18:30 | Presentación de equipos\nSábado | Jornada de desarrollo, todo el día\nDomingo | 17:00 | Entrega de proyectos\nDomingo | 19:00 | Presentaciones y cierre",
+    },
+  },
 } as const;
 export type JamEdition = keyof typeof JAM_EDITIONS;
 
