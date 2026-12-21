@@ -39,7 +39,7 @@ export function ScheduleFlyer({ brand, data, format, hidden }: ScheduleFlyerProp
   const { width, height, safeZone } = format;
   const u = width / 1080;
   const square = width === height;
-  const sp = square ? 0.62 : 1;
+  const sp = square ? 0.85 : 1;
   const shown = (key: "eyebrow" | "title" | "subtitle" | "schedule" | "city") => !isFieldHidden(hidden, key);
   const entries = shown("schedule") ? parseSchedule(data.scheduleText) : [];
   const groups = groupByDay(entries);

@@ -29,7 +29,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
   const shown = (key: "eyebrow" | "title" | "subtitle" | "items" | "city") => !isFieldHidden(hidden, key);
   const items = shown("items") ? parseItems(data.itemsText) : [];
   const eventLogoEl = !isFieldHidden(hidden, "eventLogo") && data.eventLogo ? <EventLogoImg src={data.eventLogo} u={u} /> : null;
-  const sp = width === height ? 0.62 : 1;
+  const sp = width === height ? 0.85 : 1;
   const sponsorsEl =
     !isFieldHidden(hidden, "sponsors") && data.sponsors.length > 0 ? <SponsorStrip sponsors={data.sponsors} u={u * sp} /> : null;
 
@@ -45,14 +45,14 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
     <Reveal order={0} u={u}>
       <div className="flex flex-col items-center text-center" style={{ gap: (width === height ? 12 : 22) * u }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={brand.logo} alt={brand.logoAlt} style={{ height: (width === height ? 120 : height < 1500 ? 90 : 120) * u, width: "auto" }} />
+        <img src={brand.logo} alt={brand.logoAlt} style={{ height: (width === height ? 80 : height < 1500 ? 90 : 120) * u, width: "auto" }} />
         {shown("eyebrow") && data.eyebrow && !(brand.id === "jam" && isJamEditionEyebrow(data.eyebrow)) && (
           <p className="font-bold uppercase tracking-[0.2em]" style={{ fontSize: 30 * u, color: brand.accent }}>{data.eyebrow}</p>
         )}
         {shown("title") &&
           (brand.titleImage ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={brand.titleImage} alt={data.title} style={{ width: width === height ? "44%" : height < 1500 ? "56%" : "70%", height: "auto" }} />
+            <img src={brand.titleImage} alt={data.title} style={{ width: width === height ? "36%" : height < 1500 ? "56%" : "70%", height: "auto" }} />
           ) : (
             <h2 style={{ ...headline, fontSize: 96 * u }}>{data.title}</h2>
           ))}
