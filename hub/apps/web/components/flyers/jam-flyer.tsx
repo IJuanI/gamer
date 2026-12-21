@@ -16,7 +16,7 @@ import {
   type VenueData,
   isJamEditionEyebrow,
 } from "@/lib/flyer-kinds";
-import { FlyerBackdrop } from "@/components/flyers/flyer-backdrop";
+import { FlyerBackdrop, gridImage } from "@/components/flyers/flyer-backdrop";
 import { Reveal } from "@/components/flyers/story-motion";
 import { SPONSOR_BLOCK, SponsorFooter, SponsorStrip } from "@/components/flyers/brand-flyer";
 
@@ -105,7 +105,7 @@ export function JamFlyer({
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage: `linear-gradient(${tint(A, 0.3)} 1.5px, transparent 1.5px), linear-gradient(90deg, ${tint(A, 0.3)} 1.5px, transparent 1.5px)`,
+              backgroundImage: gridImage(tint(A, 0.3), 1.5, 80 * u),
               backgroundSize: `${80 * u}px ${80 * u}px`,
             }}
           />
