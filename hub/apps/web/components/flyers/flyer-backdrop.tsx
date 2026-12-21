@@ -4,6 +4,13 @@ import type { FlyerBrandTokens } from "@/lib/flyer-brands";
 import { BG_LAYER, type FlyerBackground } from "@/lib/flyer-kinds";
 import { useStoryMotion } from "@/components/flyers/story-motion";
 
+/** Grid tile as an SVG data URI. Multi-layer CSS gradients with fractional stops rasterize unreliably through html-to-image. */
+export function gridImage(color: string, line: number, size: number): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${line}" fill="${color}"/><rect width="${line}" height="${size}" fill="${color}"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+
 /** Shared keyframes for the flyer motion. Motion only shows in the preview; PNG export is static. */
 export function FlyerKeyframes() {
   return (
@@ -68,7 +75,7 @@ function PatternBackdrop({ brand, u, kind }: { brand: FlyerBrandTokens; u: numbe
         <div
           className="flyer-pulse absolute inset-0"
           style={{
-            backgroundImage: `linear-gradient(${brand.grid} ${1 * u}px, transparent ${1 * u}px), linear-gradient(90deg, ${brand.grid} ${1 * u}px, transparent ${1 * u}px)`,
+            backgroundImage: gridImage(brand.grid, 1 * u, 60 * u),
             backgroundSize: `${60 * u}px ${60 * u}px`,
             ...fade,
           }}
@@ -127,7 +134,7 @@ function PatternBackdrop({ brand, u, kind }: { brand: FlyerBrandTokens; u: numbe
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage: `linear-gradient(${a}66 ${2 * u}px, transparent ${2 * u}px), linear-gradient(90deg, ${a}66 ${2 * u}px, transparent ${2 * u}px)`,
+              backgroundImage: gridImage(`${a}66`, 2 * u, 80 * u),
               backgroundSize: `${80 * u}px ${80 * u}px`,
               ...fade,
             }}
@@ -209,7 +216,7 @@ function ClassicBackdrop({ brand, width, height, u }: { brand: FlyerBrandTokens;
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: `linear-gradient(${brand.grid} ${1 * u}px, transparent ${1 * u}px), linear-gradient(90deg, ${brand.grid} ${1 * u}px, transparent ${1 * u}px)`,
+            backgroundImage: gridImage(brand.grid, 1 * u, 44 * u),
             backgroundSize: `${44 * u}px ${44 * u}px`,
             maskImage: "radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 75%)",
             WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 75%)",
@@ -262,7 +269,7 @@ function ClassicBackdrop({ brand, width, height, u }: { brand: FlyerBrandTokens;
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: `linear-gradient(${brand.grid} ${1.5 * u}px, transparent ${1.5 * u}px), linear-gradient(90deg, ${brand.grid} ${1.5 * u}px, transparent ${1.5 * u}px)`,
+          backgroundImage: gridImage(brand.grid, 1.5 * u, 80 * u),
           backgroundSize: `${80 * u}px ${80 * u}px`,
         }}
       />
