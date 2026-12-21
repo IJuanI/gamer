@@ -259,6 +259,10 @@ export const JAM_EDITIONS = {
     eventLogo: "/gamejamplus-logo.png",
     data: {
       dateText: JAM_FLYER_DATA.dateRange,
+      sponsors: [
+        { name: "GameDevs", src: "/gamedevs-icon.svg" },
+        { name: "Ghost Creative Studio", src: "/ghost-creative-studio-logo.png" },
+      ] as SponsorLogo[],
       countdownTo: "2026-10-16T17:00:00-03:00",
       itemsText: "Precio | A definir\nHorario | A definir\nCupos | 0/0\nParticipantes | 0",
       scheduleText:
@@ -272,8 +276,13 @@ export const JAM_EDITIONS = {
     // Real 2027 data. Applied to the flyer when this edition is picked.
     data: {
       dateText: "29 AL 31 DE ENERO",
+      // UNER's logo is a blank placeholder: the space is reserved and the real logo gets placed over it.
+      sponsors: [
+        { name: "GameDevs", src: "/gamedevs-icon.svg" },
+        { name: "UNER", src: "/jam/uner-placeholder.png" },
+      ] as SponsorLogo[],
       countdownTo: "2027-01-29T17:00:00-03:00",
-      itemsText: "Precio | Gratis\nModalidad | Mixto\nSede | MiradorTEC\nInscripción | paranagamejam.com.ar/registro",
+      itemsText: "Precio | Gratis\nModalidad | Mixto\nSede | MiradorTEC\nDuración | 3 días",
       scheduleText:
         "Viernes | 17:00 | Apertura y keynote\nViernes | 17:30 | Brainstorming\nViernes | 18:30 | Presentación de equipos\nSábado | Jornada de desarrollo, todo el día\nDomingo | 17:00 | Entrega de proyectos\nDomingo | 19:00 | Presentaciones y cierre",
     },
