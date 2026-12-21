@@ -47,18 +47,18 @@ export function ScheduleFlyer({ brand, data, format, hidden }: ScheduleFlyerProp
   const hasSponsors = !isFieldHidden(hidden, "sponsors") && data.sponsors.length > 0;
   const eventLogoEl = !isFieldHidden(hidden, "eventLogo") && data.eventLogo ? <EventLogoImg src={data.eventLogo} u={u} /> : null;
   const sponsorsEl = hasSponsors ? <SponsorStrip sponsors={data.sponsors} u={u * sp} /> : null;
-  const showCity = shown("city") && Boolean(data.city);
+  const showCity = shown("city") && Boolean(data.city) && !square;
   const showSubtitle = shown("subtitle") && Boolean(data.subtitle) && !square && entries.length <= 7;
 
   // Space the agenda gets, in design units, against what it would need at full size.
   const rowH = 66;
   const dayH = 84;
   const cardPad = 56;
-  const headerH = (square ? 270 : 390) + (showSubtitle ? 130 : 0);
+  const headerH = (square ? 170 : 390) + (showSubtitle ? 130 : 0);
   const footerH = showCity ? 60 : 0;
   const avail = height / u - (safeZone.top + safeZone.bottom) / u - headerH - footerH - (hasSponsors ? SPONSOR_BLOCK * sp : 0) - cardPad - 20;
   const need = entries.length * rowH + groups.filter((g) => g.day).length * dayH;
-  const k = need === 0 ? 1 : Math.max(0.5, Math.min(1.25, avail / need));
+  const k = need === 0 ? 1 : Math.max(0.5, Math.min(square ? 1.7 : 1.25, avail / need));
 
   const headline: CSSProperties = {
     fontFamily: brand.titleFont === "azonix" ? "'Azonix', sans-serif" : "inherit",
@@ -72,7 +72,7 @@ export function ScheduleFlyer({ brand, data, format, hidden }: ScheduleFlyerProp
     <Reveal order={0} u={u}>
       <div className="flex flex-col items-center text-center" style={{ gap: (square ? 10 : 20) * u }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={brand.logo} alt={brand.logoAlt} style={{ height: (square ? 80 : 110) * u, width: "auto" }} />
+        {!square && <img src={brand.logo} alt={brand.logoAlt} style={{ height: 110 * u, width: "auto" }} />}
         {shown("eyebrow") && data.eyebrow && !(brand.id === "jam" && isJamEditionEyebrow(data.eyebrow)) && (
           <p className="font-bold uppercase tracking-[0.2em]" style={{ fontSize: 28 * u, color: brand.accent }}>{data.eyebrow}</p>
         )}
