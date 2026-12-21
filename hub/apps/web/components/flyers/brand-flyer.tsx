@@ -183,14 +183,14 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
     <Reveal order={ORDER.title} u={u}>
       {brand.titleImage ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={brand.titleImage} alt={data.title} style={{ width: isSquare ? "46%" : "84%", height: "auto" }} />
+        <img src={brand.titleImage} alt={data.title} style={{ width: isSquare ? "58%" : "84%", height: "auto" }} />
       ) : (
         <h2 style={{ ...headline, ...titleGlow, fontSize: (isSquare ? 104 : 124) * u }}>{data.title}</h2>
       )}
     </Reveal>
   ) : null;
 
-  const subtitleEl = shown("subtitle") ? (
+  const subtitleEl = shown("subtitle") && !isSquare ? (
     <Reveal order={ORDER.subtitle} u={u}>
       <SubtitleBlock text={data.subtitle} brand={brand} u={u} scale={isSquare ? 0.62 : height < 1500 ? 0.8 : 1} />
     </Reveal>
@@ -224,7 +224,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
         >
           {isImage ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={venue.mode === "mirador" ? "/jam/mirador-tec.png" : venue.logoSrc} alt={venueText(venue) || "Lugar"} style={{ height: 60 * u, width: "auto" }} />
+            <img src={venue.mode === "mirador" ? "/jam/mirador-tec.png" : venue.logoSrc} alt={venueText(venue) || "Lugar"} style={{ height: (isSquare ? 84 : 60) * u, width: "auto" }} />
           ) : (
             <span className="font-semibold" style={{ fontSize: size * u, color: brand.muted }}>
               {venueText(venue)}
@@ -235,7 +235,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
     );
   };
 
-  const cityEl = shown("city") && data.city ? (
+  const cityEl = shown("city") && !isSquare && data.city ? (
     <Reveal order={ORDER.city} u={u}>
       <p className="font-semibold" style={{ fontSize: 44 * u, color: brand.muted }}>
         {data.city}
@@ -286,8 +286,8 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
                 <p className="font-bold" style={{ ...headline, fontSize: 96 * u, color: brand.accentAlt }}>¡Ya empezó!</p>
               ) : (
                 <div className="flex flex-col items-center" style={{ gap: 18 * u }}>
-                  <p className="font-bold leading-none" style={{ ...headline, fontSize: 260 * u, color: brand.accent }}>{cd.days}</p>
-                  <p className="font-semibold uppercase tracking-[0.3em]" style={{ fontSize: 34 * u, color: brand.text }}>
+                  <p className="font-bold leading-none" style={{ ...headline, fontSize: (isSquare ? 320 : 260) * u, color: brand.accent }}>{cd.days}</p>
+                  <p className="font-semibold uppercase tracking-[0.3em]" style={{ fontSize: (isSquare ? 48 : 34) * u, color: brand.text }}>
                     {cd.days === 1 ? "día" : "días"} · {pad(cd.hours)}h {pad(cd.minutes)}m
                   </p>
                 </div>
@@ -301,7 +301,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
   }
 
   if (kind === "teaser") {
-    const teaserSize = dateEmpty ? (brand.titleFont === "azonix" ? 76 : 92) : brand.id === "jam" ? 84 : 96;
+    const teaserSize = (isSquare ? 1.05 : 1) * (dateEmpty ? (brand.titleFont === "azonix" ? 76 : 92) : brand.id === "jam" ? 84 : 96);
     return frame(
       <div className="flex h-full flex-col items-center justify-between text-center">
         <div className="flex flex-col items-center" style={{ gap: 28 * u }}>
@@ -336,7 +336,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
             <Reveal order={ORDER.title} u={u}>
               {brand.titleImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={brand.titleImage} alt={data.title} style={{ width: isSquare ? "50%" : "82%", height: "auto" }} />
+                <img src={brand.titleImage} alt={data.title} style={{ width: isSquare ? "60%" : "82%", height: "auto" }} />
               ) : (
                 <h2 style={{ ...headline, ...titleGlow, fontSize: 150 * u }}>{data.title}</h2>
               )}
@@ -345,7 +345,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
           {subtitleEl && <div style={{ maxWidth: 760 * u }}>{subtitleEl}</div>}
         </div>
         <div className="flex flex-col items-start" style={{ gap: 22 * u, borderLeft: `${6 * u}px solid ${brand.accentAlt}`, paddingLeft: 32 * u }}>
-          {dateEl(isSquare ? 68 : 88, brand.text, { whiteSpace: "normal" })}
+          {dateEl(isSquare ? 92 : 88, brand.text, { whiteSpace: "normal" })}
           {venueEl(38)}
           {cityEl}
         </div>
@@ -376,14 +376,14 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
               {showDate && (
                 <div className="flex flex-1 flex-col items-center justify-center" style={{ gap: 12 * u, padding: `${(height <= 1350 ? 22 : 40) * u}px ${28 * u}px` }}>
                   <span className="font-semibold uppercase tracking-[0.25em]" style={{ fontSize: 24 * u, color: brand.accent }}>Fecha</span>
-                  {dateEl(isSquare ? 64 : 80)}
+                  {dateEl(isSquare ? 78 : 80)}
                 </div>
               )}
               {showDate && showVenue && <div style={{ borderTop: `${3 * u}px dashed ${brand.accent}88` }} />}
               {showVenue && (
                 <div className="flex flex-1 flex-col items-center justify-center" style={{ gap: 14 * u, padding: `${(height <= 1350 ? 22 : 40) * u}px ${28 * u}px` }}>
                   <span className="font-semibold uppercase tracking-[0.25em]" style={{ fontSize: 24 * u, color: brand.accent }}>Lugar</span>
-                  {venueEl(40)}
+                  {venueEl(isSquare ? 56 : 40)}
                 </div>
               )}
             </div>
@@ -417,7 +417,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
             <Reveal order={ORDER.title} u={u}>
               {brand.titleImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={brand.titleImage} alt={data.title} style={{ width: isSquare ? "50%" : "78%", height: "auto" }} />
+                <img src={brand.titleImage} alt={data.title} style={{ width: isSquare ? "58%" : "78%", height: "auto" }} />
               ) : (
                 <h2 style={{ ...headline, ...titleGlow, fontSize: (brand.titleFont === "azonix" ? 124 : 144) * u, overflowWrap: "anywhere" }}>{data.title}</h2>
               )}
@@ -426,7 +426,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
           {subtitleEl}
         </div>
         <div className="flex flex-col items-center" style={{ gap: 22 * u, maxWidth: "100%" }}>
-          {dateEl(isSquare ? 76 : 96, brand.accent, { whiteSpace: "normal", textAlign: "center" })}
+          {dateEl(isSquare ? 104 : 96, brand.accent, { whiteSpace: "normal", textAlign: "center" })}
           {venueEl(38)}
           {cityEl}
         </div>
@@ -447,7 +447,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
         {subtitleEl}
       </div>
       <div className="flex flex-col items-center" style={{ gap: (isSquare ? 14 : 22) * u }}>
-        {dateEl(64, brand.text)}
+        {dateEl(isSquare ? 100 : 64, brand.text)}
         {venueEl(38)}
         {cityEl}
       </div>

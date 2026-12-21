@@ -204,7 +204,7 @@ export function JamFlyer({
               <img
                 src={brand.titleImage}
                 alt={brand.name}
-                style={{ width: isSquare ? "52%" : "88%", height: "auto" }}
+                style={{ width: isSquare ? "62%" : "88%", height: "auto" }}
               />
             </Reveal>
           )}
@@ -233,7 +233,7 @@ export function JamFlyer({
         >
           {/* Group 1: hero text */}
           <div>
-            {shown("subtitle") && (
+            {shown("subtitle") && !isSquare && (
               <Reveal order={4} u={u}>
                 <p className="font-medium" style={{ fontSize: 30 * u, lineHeight: 1.3, color: art.body }}>
                   {heroLine1}
@@ -257,7 +257,7 @@ export function JamFlyer({
             )}
             {shown("date") && (
               <Reveal order={5} u={u}>
-                <p className="font-bold text-center" style={{ fontSize: 64 * u, color: event.dateRange.trim() ? brand.text : brand.accentAlt }}>
+                <p className="font-bold text-center" style={{ fontSize: (isSquare ? 104 : 64) * u, color: event.dateRange.trim() ? brand.text : brand.accentAlt }}>
                   {event.dateRange.trim() || DATE_FALLBACK}
                 </p>
               </Reveal>
@@ -278,11 +278,11 @@ export function JamFlyer({
                     padding: isImageVenue ? `${28 * u}px ${44 * u}px` : `${12 * u}px ${24 * u}px`,
                   }}
                 >
-                  <span className="font-bold leading-none" style={{ fontSize: 38 * u, color: brand.muted }}>
+                  <span className="font-bold leading-none" style={{ fontSize: (isSquare ? 52 : 38) * u, color: brand.muted }}>
                     LUGAR:
                   </span>
                   {event.venue.mode === "text" ? (
-                    <span className="font-bold leading-none" style={{ fontSize: 38 * u, color: brand.muted }}>
+                    <span className="font-bold leading-none" style={{ fontSize: (isSquare ? 52 : 38) * u, color: brand.muted }}>
                       {venueText(event.venue)}
                     </span>
                   ) : (
@@ -290,7 +290,7 @@ export function JamFlyer({
                     <img
                       src={event.venue.mode === "logo" ? event.venue.logoSrc : "/jam/mirador-tec.png"}
                       alt={event.venue.mode === "logo" ? "Lugar" : "MiradorTEC"}
-                      style={{ height: 60 * u, width: "auto", transform: `translateY(-${14 * u}px)` }}
+                      style={{ height: (isSquare ? 84 : 60) * u, width: "auto", transform: `translateY(-${14 * u}px)` }}
                     />
                   )}
                 </div>
@@ -299,7 +299,7 @@ export function JamFlyer({
           </div>
 
           {/* Group 3: city */}
-          {shown("city") && (
+          {shown("city") && !isSquare && (
             <Reveal order={7} u={u}>
               <p className="font-semibold" style={{ fontSize: 44 * u, color: art.body, transform: `translateY(${4 * u}px)` }}>
                 {event.city}

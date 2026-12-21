@@ -27,7 +27,7 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
   const { width, height, safeZone } = format;
   const u = width / 1080;
   const shown = (key: "eyebrow" | "title" | "subtitle" | "items" | "city") => !isFieldHidden(hidden, key);
-  const items = shown("items") ? parseItems(data.itemsText) : [];
+  const items = shown("items") ? parseItems(data.itemsText).slice(0, width === height ? 4 : 99) : [];
   const eventLogoEl = !isFieldHidden(hidden, "eventLogo") && data.eventLogo ? <EventLogoImg src={data.eventLogo} u={u} /> : null;
   const sp = width === height ? 0.85 : 1;
   const sponsorsEl =
@@ -45,25 +45,25 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
     <Reveal order={0} u={u}>
       <div className="flex flex-col items-center text-center" style={{ gap: (width === height ? 12 : 22) * u }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={brand.logo} alt={brand.logoAlt} style={{ height: (width === height ? 80 : height < 1500 ? 90 : 120) * u, width: "auto" }} />
+        <img src={brand.logo} alt={brand.logoAlt} style={{ height: (width === height ? 90 : height < 1500 ? 90 : 120) * u, width: "auto" }} />
         {shown("eyebrow") && data.eyebrow && !(brand.id === "jam" && isJamEditionEyebrow(data.eyebrow)) && (
           <p className="font-bold uppercase tracking-[0.2em]" style={{ fontSize: 30 * u, color: brand.accent }}>{data.eyebrow}</p>
         )}
         {shown("title") &&
           (brand.titleImage ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={brand.titleImage} alt={data.title} style={{ width: width === height ? "36%" : height < 1500 ? "56%" : "70%", height: "auto" }} />
+            <img src={brand.titleImage} alt={data.title} style={{ width: width === height ? "50%" : height < 1500 ? "56%" : "70%", height: "auto" }} />
           ) : (
             <h2 style={{ ...headline, fontSize: 96 * u }}>{data.title}</h2>
           ))}
-        {shown("subtitle") && (
+        {shown("subtitle") && width !== height && (
           <SubtitleBlock text={data.subtitle} brand={brand} u={u} scale={width === height ? 0.62 : 0.9} />
         )}
       </div>
     </Reveal>
   );
 
-  const footer = shown("city") && data.city ? (
+  const footer = shown("city") && data.city && width !== height ? (
     <p className="font-semibold text-center" style={{ fontSize: 40 * u, color: brand.muted }}>{data.city}</p>
   ) : null;
 
@@ -90,8 +90,8 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
           <Reveal key={`${item.label}-${i}`} order={i + 1} u={u}>
             {card(
               <>
-                <p className="font-semibold uppercase tracking-[0.15em]" style={{ fontSize: 26 * u, color: brand.muted }}>{item.label}</p>
-                <p className="font-bold" style={{ ...headline, fontSize: 56 * u, color: brand.accent, marginTop: 14 * u }}>{item.value}</p>
+                <p className="font-semibold uppercase tracking-[0.15em]" style={{ fontSize: (width === height ? 34 : 26) * u, color: brand.muted }}>{item.label}</p>
+                <p className="font-bold" style={{ ...headline, fontSize: (width === height ? 76 : 56) * u, color: brand.accent, marginTop: 14 * u }}>{item.value}</p>
               </>,
             )}
           </Reveal>
@@ -109,8 +109,8 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
                 {i < items.length - 1 && <div style={{ flex: 1, width: 3 * u, backgroundColor: `${brand.accent}55` }} />}
               </div>
               <div style={{ paddingBottom: (width === height ? 6 : height < 2000 ? 18 : 36) * u, textAlign: "left" }}>
-                <p className="font-semibold uppercase tracking-[0.15em]" style={{ fontSize: 26 * u, color: brand.accent }}>{item.label}</p>
-                <p className="font-bold" style={{ fontSize: (width === height ? 36 : height < 2000 ? 48 : 58) * u, color: brand.text, marginTop: 2 * u }}>{item.value}</p>
+                <p className="font-semibold uppercase tracking-[0.15em]" style={{ fontSize: (width === height ? 32 : 26) * u, color: brand.accent }}>{item.label}</p>
+                <p className="font-bold" style={{ fontSize: (width === height ? 44 : height < 2000 ? 48 : 58) * u, color: brand.text, marginTop: 2 * u }}>{item.value}</p>
               </div>
             </div>
           </Reveal>
@@ -127,8 +127,8 @@ export function InfographicFlyer({ brand, variant, data, format, hidden }: Infog
             <Reveal key={`${item.label}-${i}`} order={i + 1} u={u}>
               <div className="flex flex-col">
                 <div className="flex items-baseline justify-between">
-                  <p className="font-semibold uppercase tracking-[0.15em]" style={{ fontSize: 30 * u, color: brand.muted }}>{item.label}</p>
-                  <p className="font-bold" style={{ ...headline, fontSize: 56 * u, color: brand.accent }}>{item.value}</p>
+                  <p className="font-semibold uppercase tracking-[0.15em]" style={{ fontSize: (width === height ? 38 : 30) * u, color: brand.muted }}>{item.label}</p>
+                  <p className="font-bold" style={{ ...headline, fontSize: (width === height ? 76 : 56) * u, color: brand.accent }}>{item.value}</p>
                 </div>
                 {pct !== null && (
                   <div style={{ marginTop: 14 * u, height: 18 * u, borderRadius: 999, backgroundColor: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
