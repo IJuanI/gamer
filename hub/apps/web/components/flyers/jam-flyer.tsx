@@ -18,7 +18,7 @@ import {
 } from "@/lib/flyer-kinds";
 import { FlyerBackdrop } from "@/components/flyers/flyer-backdrop";
 import { Reveal } from "@/components/flyers/story-motion";
-import { SPONSOR_BLOCK, SPONSOR_H, SponsorStrip } from "@/components/flyers/brand-flyer";
+import { SPONSOR_BLOCK, SponsorFooter, SponsorStrip } from "@/components/flyers/brand-flyer";
 
 /** The Jam-style event data. The venue is an object so it can be a MiradorTEC logo, text or an upload. */
 export interface JamEvent {
@@ -174,7 +174,7 @@ export function JamFlyer({
         className="absolute grid"
         style={{
           top: safeZone.top,
-          bottom: (sponsorList.length > 0 ? SPONSOR_BLOCK * u * (isSquare ? 0.75 : 1) : 0) + safeZone.bottom,
+          bottom: (sponsorList.length > 0 ? SPONSOR_BLOCK * u * (isSquare ? 0.62 : 1) : 0) + safeZone.bottom,
           left: safeZone.left,
           right: safeZone.right,
           gridTemplateRows: "1fr auto 1fr",
@@ -328,9 +328,9 @@ export function JamFlyer({
 
       {/* Sponsors: same centred footer strip as every other flyer type */}
       {sponsorList.length > 0 && (
-        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u * (isSquare ? 0.75 : 1) }}>
-          <SponsorStrip sponsors={sponsorList} u={u * (isSquare ? 0.75 : 1)} />
-        </div>
+        <SponsorFooter u={u * (isSquare ? 0.62 : 1)} safeBottom={safeZone.bottom}>
+          <SponsorStrip sponsors={sponsorList} u={u * (isSquare ? 0.62 : 1)} />
+        </SponsorFooter>
       )}
     </div>
   );

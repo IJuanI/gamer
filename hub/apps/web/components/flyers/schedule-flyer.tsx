@@ -6,7 +6,7 @@ import type { FlyerFormat } from "@/lib/flyer-formats";
 import { isFieldHidden, isJamEditionEyebrow, parseSchedule, type FlyerData, type FlyerHidden, type ScheduleEntry } from "@/lib/flyer-kinds";
 import { FlyerBackdrop, FlyerKeyframes } from "@/components/flyers/flyer-backdrop";
 import { Reveal } from "@/components/flyers/story-motion";
-import { EventLogoImg, SPONSOR_BLOCK, SPONSOR_H, SponsorStrip } from "@/components/flyers/brand-flyer";
+import { EventLogoImg, SPONSOR_BLOCK, SponsorFooter, SponsorStrip, SubtitleBlock } from "@/components/flyers/brand-flyer";
 
 interface ScheduleFlyerProps {
   brand: FlyerBrandTokens;
@@ -39,7 +39,7 @@ export function ScheduleFlyer({ brand, data, format, hidden }: ScheduleFlyerProp
   const { width, height, safeZone } = format;
   const u = width / 1080;
   const square = width === height;
-  const sp = square ? 0.75 : 1;
+  const sp = square ? 0.62 : 1;
   const shown = (key: "eyebrow" | "title" | "subtitle" | "schedule" | "city") => !isFieldHidden(hidden, key);
   const entries = shown("schedule") ? parseSchedule(data.scheduleText) : [];
   const groups = groupByDay(entries);
@@ -54,7 +54,7 @@ export function ScheduleFlyer({ brand, data, format, hidden }: ScheduleFlyerProp
   const rowH = 66;
   const dayH = 84;
   const cardPad = 56;
-  const headerH = (square ? 270 : 390) + (showSubtitle ? 90 : 0);
+  const headerH = (square ? 270 : 390) + (showSubtitle ? 130 : 0);
   const footerH = showCity ? 60 : 0;
   const avail = height / u - (safeZone.top + safeZone.bottom) / u - headerH - footerH - (hasSponsors ? SPONSOR_BLOCK * sp : 0) - cardPad - 20;
   const need = entries.length * rowH + groups.filter((g) => g.day).length * dayH;
@@ -85,7 +85,7 @@ export function ScheduleFlyer({ brand, data, format, hidden }: ScheduleFlyerProp
           ))}
         <p className="font-bold uppercase tracking-[0.3em]" style={{ fontSize: (square ? 30 : 38) * u, color: brand.accent }}>Cronograma</p>
         {showSubtitle && (
-          <p style={{ fontSize: 30 * u, lineHeight: 1.3, color: brand.muted, maxWidth: 800 * u }}>{data.subtitle}</p>
+          <SubtitleBlock text={data.subtitle} brand={brand} u={u} scale={0.8} />
         )}
       </div>
     </Reveal>
@@ -165,9 +165,9 @@ export function ScheduleFlyer({ brand, data, format, hidden }: ScheduleFlyerProp
         {showCity ? <p className="font-semibold text-center" style={{ fontSize: 36 * u, color: brand.muted }}>{data.city}</p> : <span />}
       </div>
       {sponsorsEl && (
-        <div className="absolute flex items-center justify-center" style={{ bottom: safeZone.bottom, left: safeZone.left, right: safeZone.right, height: SPONSOR_H * u * sp }}>
+        <SponsorFooter u={u * sp} safeBottom={safeZone.bottom}>
           {sponsorsEl}
-        </div>
+        </SponsorFooter>
       )}
     </div>
   );
