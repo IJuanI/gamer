@@ -153,7 +153,7 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
 
 
   const eventLogoEl = shown("eventLogo") && data.eventLogo ? <EventLogoImg src={data.eventLogo} u={u} /> : null;
-  const sp = isSquare ? 0.62 : 1; // sponsors a bit smaller in the square format
+  const sp = isSquare ? 0.85 : 1; // sponsors a bit smaller in the square format
   const sponsorsEl = shown("sponsors") && data.sponsors.length > 0 ? <SponsorStrip sponsors={data.sponsors} u={u * sp} /> : null;
 
   const logo = (
