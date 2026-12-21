@@ -177,7 +177,7 @@ export function JamFlyer({
           bottom: (sponsorList.length > 0 ? SPONSOR_BLOCK * u * (isSquare ? 0.85 : 1) : 0) + safeZone.bottom,
           left: safeZone.left,
           right: safeZone.right,
-          gridTemplateRows: "1fr auto 1fr",
+          gridTemplateRows: isSquare ? "auto 1fr auto" : "1fr auto 1fr",
           rowGap: 24 * u,
         }}
       >
@@ -188,7 +188,7 @@ export function JamFlyer({
               src={art.mark}
               alt=""
               style={{
-                width: (isSquare ? 150 : 260) * u,
+                width: (isSquare ? 120 : 260) * u,
                 height: "auto",
                 transform: art.markRotate ? `rotate(${art.markRotate}deg)` : undefined,
                 transformOrigin: "85% 85%",
@@ -197,7 +197,7 @@ export function JamFlyer({
           )}
         </div>
 
-        <div className="flex justify-center" style={{ transform: `translateY(${contentShift}px)` }}>
+        <div className={isSquare ? "flex items-center justify-center" : "flex justify-center"} style={{ transform: isSquare ? undefined : `translateY(${contentShift}px)` }}>
           {shown("title") && showTitleImage && brand.titleImage && (
             <Reveal order={3} u={u}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -228,8 +228,8 @@ export function JamFlyer({
         </div>
 
         <div
-          className="flex flex-col items-center justify-between text-center"
-          style={{ transform: `translateY(${contentShift}px)` }}
+          className={isSquare ? "flex flex-col items-center justify-end text-center" : "flex flex-col items-center justify-between text-center"}
+          style={{ transform: isSquare ? undefined : `translateY(${contentShift}px)` }}
         >
           {/* Group 1: hero text */}
           <div>
@@ -257,7 +257,7 @@ export function JamFlyer({
             )}
             {shown("date") && (
               <Reveal order={5} u={u}>
-                <p className="font-bold text-center" style={{ fontSize: (isSquare ? 104 : 64) * u, color: event.dateRange.trim() ? brand.text : brand.accentAlt }}>
+                <p className="font-bold text-center" style={{ fontSize: (isSquare ? 84 : 64) * u, whiteSpace: isSquare ? "nowrap" : undefined, color: event.dateRange.trim() ? brand.text : brand.accentAlt }}>
                   {event.dateRange.trim() || DATE_FALLBACK}
                 </p>
               </Reveal>
@@ -278,11 +278,11 @@ export function JamFlyer({
                     padding: isImageVenue ? `${28 * u}px ${44 * u}px` : `${12 * u}px ${24 * u}px`,
                   }}
                 >
-                  <span className="font-bold leading-none" style={{ fontSize: (isSquare ? 52 : 38) * u, color: brand.muted }}>
+                  <span className="font-bold leading-none" style={{ fontSize: (isSquare ? 46 : 38) * u, color: brand.muted }}>
                     LUGAR:
                   </span>
                   {event.venue.mode === "text" ? (
-                    <span className="font-bold leading-none" style={{ fontSize: (isSquare ? 52 : 38) * u, color: brand.muted }}>
+                    <span className="font-bold leading-none" style={{ fontSize: (isSquare ? 46 : 38) * u, color: brand.muted }}>
                       {venueText(event.venue)}
                     </span>
                   ) : (
@@ -290,7 +290,7 @@ export function JamFlyer({
                     <img
                       src={event.venue.mode === "logo" ? event.venue.logoSrc : "/jam/mirador-tec.png"}
                       alt={event.venue.mode === "logo" ? "Lugar" : "MiradorTEC"}
-                      style={{ height: (isSquare ? 84 : 60) * u, width: "auto", transform: `translateY(-${14 * u}px)` }}
+                      style={{ height: (isSquare ? 72 : 60) * u, width: "auto", transform: `translateY(-${14 * u}px)` }}
                     />
                   )}
                 </div>
