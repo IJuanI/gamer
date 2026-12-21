@@ -151,7 +151,6 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
         ? { textShadow: "0 0 10px rgba(132,197,82,0.5), 0 0 30px rgba(132,197,82,0.2)" }
         : {};
 
-  const kindLabel = kind === "event" ? "Evento" : kind === "teaser" ? "Anotá la fecha" : "Cuenta regresiva";
 
   const eventLogoEl = shown("eventLogo") && data.eventLogo ? <EventLogoImg src={data.eventLogo} u={u} /> : null;
   const sp = isSquare ? 0.62 : 1; // sponsors a bit smaller in the square format
@@ -169,14 +168,8 @@ export function BrandFlyer({ brand, kind, variant, eyebrow, data, format, now, h
     </Reveal>
   );
 
-  // "Evento" says nothing the artwork doesn't already; only teaser and countdown carry a label.
-  const kindTag = kind === "event" ? null : (
-    <Reveal order={ORDER.kind} u={u}>
-      <span className="font-semibold uppercase tracking-[0.25em]" style={{ fontSize: 26 * u, color: brand.accent }}>
-        {kindLabel}
-      </span>
-    </Reveal>
-  );
+  // No kind label: the artwork already says what the flyer is.
+  const kindTag = null;
 
   const eyebrowEl = shown("eyebrow") && eyebrow && !(brand.id === "jam" && isJamEditionEyebrow(eyebrow)) ? (
     <Reveal order={ORDER.eyebrow} u={u}>

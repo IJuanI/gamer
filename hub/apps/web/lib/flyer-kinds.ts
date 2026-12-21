@@ -22,7 +22,7 @@ export type EventLayout = "centrado" | "editorial" | "ticket" | "hoy";
 export const EVENT_VARIANTS = {
   principal: { label: "Principal", prefix: "", layout: "centrado" },
   recordatorio: { label: "Recordatorio", prefix: "Recordatorio · ", layout: "editorial" },
-  "ultimos-lugares": { label: "Últimos lugares", prefix: "Últimos lugares · ", layout: "ticket" },
+  "ultimos-lugares": { label: "Últimos lugares", prefix: "", layout: "ticket" },
   "dia-d": { label: "Día D", prefix: "¡Es hoy! · ", layout: "hoy" },
 } as const satisfies Record<string, { label: string; prefix: string; layout: EventLayout }>;
 export type EventVariant = keyof typeof EVENT_VARIANTS;
