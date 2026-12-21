@@ -676,7 +676,7 @@ export default function AdminStoryPage() {
 }
 
 /** Text fields a panel can override, with their labels. */
-const PANEL_TEXT_FIELDS: [Exclude<keyof PanelText, "venue">, string][] = [
+const PANEL_TEXT_FIELDS: [Exclude<keyof PanelText, "venue" | "scheduleText">, string][] = [
   ["eyebrow", "Etiqueta"],
   ["title", "Título"],
   ["subtitle", "Subtítulo"],
@@ -684,7 +684,7 @@ const PANEL_TEXT_FIELDS: [Exclude<keyof PanelText, "venue">, string][] = [
 ];
 
 /** Which flyer component each panel text field controls, for the eye toggle. */
-const HIDDEN_KEY: Record<Exclude<keyof PanelText, "venue">, FlyerFieldKey> = {
+const HIDDEN_KEY: Record<Exclude<keyof PanelText, "venue" | "scheduleText">, FlyerFieldKey> = {
   eyebrow: "eyebrow",
   title: "title",
   subtitle: "subtitle",
@@ -935,6 +935,20 @@ function PanelCard({
             </label>
           ))}
         </div>
+        {CONTENT_OPTIONS[panel.content].kind === "schedule" && (
+          <label className="mt-3 block text-xs text-[var(--muted)]">
+            <span className="mb-1 flex items-center justify-between">
+              Actividades (Día | Hora | Actividad, día y hora opcionales)
+              <EyeButton hidden={isHidden("schedule")} onToggle={() => toggleHidden("schedule")} />
+            </span>
+            <textarea
+              rows={8}
+              value={panel.text?.scheduleText ?? FLYER_DEFAULTS[brand].scheduleText}
+              onChange={(e) => onChange({ text: { ...panel.text, scheduleText: e.target.value } })}
+              className="mt-1 w-full rounded-md border border-white/10 bg-[#0e0e18] px-3 py-2 text-base text-white outline-none focus:border-[var(--gamer-purple)] sm:text-sm"
+            />
+          </label>
+        )}
         <Fold title="Logo, patrocinadores y lugar">
         <div className="mt-3">
           <span className="mb-1 block text-xs uppercase tracking-wider text-[var(--muted)]">Mostrar en este panel</span>

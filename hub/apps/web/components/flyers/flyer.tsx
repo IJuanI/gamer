@@ -3,6 +3,7 @@
 import { BrandFlyer } from "@/components/flyers/brand-flyer";
 import { InfographicFlyer } from "@/components/flyers/infographic-flyer";
 import { JamFlyer } from "@/components/flyers/jam-flyer";
+import { ScheduleFlyer } from "@/components/flyers/schedule-flyer";
 import { FLYER_BRANDS, type FlyerBrand } from "@/lib/flyer-brands";
 import type { FlyerFormat } from "@/lib/flyer-formats";
 import { variantEyebrow, type EventVariant, type FlyerData, type FlyerHidden, type FlyerKind, type InfographicVariant } from "@/lib/flyer-kinds";
@@ -23,6 +24,9 @@ export function Flyer({ brand, kind, variant, infoVariant, data, format, now, hi
   const eyebrow = kind === "event" ? variantEyebrow(data, variant) : data.eyebrow;
   if (kind === "infographic") {
     return <InfographicFlyer brand={FLYER_BRANDS[brand]} variant={infoVariant} data={data} format={format} hidden={hidden} />;
+  }
+  if (kind === "schedule") {
+    return <ScheduleFlyer brand={FLYER_BRANDS[brand]} data={data} format={format} hidden={hidden} />;
   }
   // The Jam principal artwork is approved as-is. Repost variants use the shared layouts so they differ visibly.
   if (brand === "jam" && kind === "event" && variant === "principal") {

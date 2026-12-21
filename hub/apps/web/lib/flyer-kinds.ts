@@ -2,13 +2,14 @@ import type { FlyerBrand } from "@/lib/flyer-brands";
 import { JAM_FLYER_DATA } from "@/lib/jam-flyer-data";
 
 /** Flyer types. "event" is the standard announcement; teaser and countdown are pre-event; infographic explains details. */
-export type FlyerKind = "event" | "teaser" | "countdown" | "infographic";
+export type FlyerKind = "event" | "teaser" | "countdown" | "infographic" | "schedule";
 
 export const FLYER_KINDS: Record<FlyerKind, { label: string; hint: string }> = {
   event: { label: "Evento", hint: "Anuncio completo con fecha y lugar" },
   teaser: { label: "Save the date", hint: "Fecha destacada, sin lugar ni detalles" },
   countdown: { label: "Cuenta regresiva", hint: "Días, horas y minutos hasta el evento" },
   infographic: { label: "Infografía", hint: "Datos clave: precios, horarios, cupos, participantes" },
+  schedule: { label: "Cronograma", hint: "Agenda de actividades, por día, por hora o ambos" },
 };
 
 /** Layouts the event flyer can take. Each one is a different composition, not a recolour. */
@@ -44,7 +45,7 @@ export interface VenueData {
 }
 
 /** Content blocks that can be hidden from the flyer. Keys match the Contenido controls. */
-export type FlyerFieldKey = "eyebrow" | "title" | "subtitle" | "date" | "venue" | "city" | "countdown" | "items" | "eventLogo" | "sponsors";
+export type FlyerFieldKey = "eyebrow" | "title" | "subtitle" | "date" | "venue" | "city" | "countdown" | "items" | "schedule" | "eventLogo" | "sponsors";
 
 /** Sponsor or organiser logo for the footer. src is a path or a data URL. */
 export interface SponsorLogo {
@@ -73,6 +74,8 @@ export interface FlyerData {
   countdownTo: string;
   /** One data point per line, written as "Etiqueta | Valor". */
   itemsText: string;
+  /** One activity per line: "Día | Hora | Actividad". Day and time are optional. */
+  scheduleText: string;
   background: FlyerBackground;
   /** Event logo drawn in the upper right corner. Empty means none. */
   eventLogo: string;
@@ -111,6 +114,42 @@ export function venueShown(venue: VenueData): boolean {
 export function venueText(venue: VenueData): string {
   if (venue.mode === "mirador") return "MiradorTEC";
   return venue.text.trim();
+}
+
+export interface ScheduleEntry {
+  day: string;
+  time: string;
+  title: string;
+}
+
+const TIME_LIKE = /^\d{1,2}([:.h]\d{2})?\s*(hs?|hrs?|am|pm)?(\s*[-–a]\s*\d{1,2}([:.h]\d{2})?\s*(hs?|hrs?|am|pm)?)?$/i;
+
+/**
+ * Parses schedule lines. "Día | Hora | Actividad" has three parts, and day or time can be left empty.
+ * With two parts, the first is the time if it looks like one ("18:00", "9 hs", "10 a 12"), otherwise the day.
+ * A line with one part is just an activity.
+ */
+export function parseSchedule(text: string): ScheduleEntry[] {
+  const entries: ScheduleEntry[] = [];
+  for (const raw of text.split("\n")) {
+    const parts = raw.split("|").map((p) => p.trim());
+    if (parts.every((p) => !p)) continue;
+    let day = "";
+    let time = "";
+    let title = "";
+    if (parts.length >= 3) {
+      [day, time] = parts;
+      title = parts.slice(2).join(" | ");
+    } else if (parts.length === 2) {
+      if (TIME_LIKE.test(parts[0])) time = parts[0];
+      else day = parts[0];
+      title = parts[1];
+    } else {
+      title = parts[0];
+    }
+    entries.push({ day, time, title });
+  }
+  return entries;
 }
 
 /** Parses "Etiqueta | Valor" lines. Lines without a label are skipped. */
@@ -174,6 +213,7 @@ export const FLYER_DEFAULTS: Record<FlyerBrand, FlyerData> = {
     city: JAM_FLYER_DATA.city,
     countdownTo: "2026-10-16T09:00:00-03:00",
     itemsText: "Precio | A definir\nHorario | A definir\nCupos | 0/0\nParticipantes | 0",
+    scheduleText: "Viernes | 18:00 | Acreditación y bienvenida\nViernes | 19:00 | Apertura y tema de la jam\nSábado | 10:00 | Mentorías\nSábado | 20:00 | Cena\nDomingo | 16:00 | Entrega de juegos\nDomingo | 18:00 | Premiación",
     background: "clasico",
     eventLogo: "/gamejamplus-logo.png",
     sponsors: [
@@ -190,6 +230,7 @@ export const FLYER_DEFAULTS: Record<FlyerBrand, FlyerData> = {
     city: "Entre Ríos",
     countdownTo: "2026-11-30T19:00:00-03:00",
     itemsText: "Precio | A definir\nHorario | A definir\nCupos | 0/0\nParticipantes | 0",
+    scheduleText: "Viernes | 18:00 | Acreditación y bienvenida\nViernes | 19:00 | Apertura y tema de la jam\nSábado | 10:00 | Mentorías\nSábado | 20:00 | Cena\nDomingo | 16:00 | Entrega de juegos\nDomingo | 18:00 | Premiación",
     background: "clasico",
     eventLogo: "",
     sponsors: [],
@@ -203,6 +244,7 @@ export const FLYER_DEFAULTS: Record<FlyerBrand, FlyerData> = {
     city: "Entre Ríos",
     countdownTo: "2026-11-30T19:00:00-03:00",
     itemsText: "Precio | A definir\nHorario | A definir\nCupos | 0/0\nParticipantes | 0",
+    scheduleText: "Viernes | 18:00 | Acreditación y bienvenida\nViernes | 19:00 | Apertura y tema de la jam\nSábado | 10:00 | Mentorías\nSábado | 20:00 | Cena\nDomingo | 16:00 | Entrega de juegos\nDomingo | 18:00 | Premiación",
     background: "clasico",
     eventLogo: "",
     sponsors: [],

@@ -320,7 +320,7 @@ function AdminFlyersContent() {
                 hidden={hidden.subtitle}
                 onToggle={() => toggleHidden("subtitle")}
               />
-              {kind !== "countdown" && kind !== "infographic" && (
+              {kind !== "countdown" && kind !== "infographic" && kind !== "schedule" && (
                 <Field
                   label="Fecha (texto)"
                   value={data.dateText}
@@ -386,6 +386,26 @@ function AdminFlyersContent() {
                   hidden={hidden.countdown}
                   onToggle={() => toggleHidden("countdown")}
                 />
+              )}
+              {kind === "schedule" && (
+                <div className="block">
+                  <div className="mb-1 flex items-center justify-between">
+                    <span className="text-xs uppercase tracking-wider text-[var(--muted)]">
+                      Actividades (una línea por actividad: Día | Hora | Actividad)
+                    </span>
+                    <EyeToggle hidden={hidden.schedule} onToggle={() => toggleHidden("schedule")} />
+                  </div>
+                  <textarea
+                    rows={9}
+                    value={data.scheduleText}
+                    disabled={hidden.schedule}
+                    onChange={(e) => setData({ ...data, scheduleText: e.target.value })}
+                    className="w-full rounded-md border border-white/10 bg-[#0e0e18] px-3 py-2 text-base text-white outline-none focus:border-[var(--gamer-purple)] disabled:opacity-40 sm:text-sm"
+                  />
+                  <p className="mt-1 text-xs text-[var(--muted)]">
+                    Día y hora son opcionales: “Sábado | 10:00 | Mentorías”, “| 18:00 | Cena”, “Domingo | | Premiación”. Con solo dos partes, “18:00 | Cena” se toma como hora y “Sábado | Torneo” como día. Los días seguidos se agrupan.
+                  </p>
+                </div>
               )}
               {kind === "infographic" && (
                 <div className="block">

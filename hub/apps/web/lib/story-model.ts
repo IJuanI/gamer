@@ -12,6 +12,7 @@ export const CONTENT_OPTIONS = {
   cuenta: { label: "Cuenta regresiva", kind: "countdown", variant: "principal", infoVariant: "tarjetas" },
   "info-tarjetas": { label: "Infografía · tarjetas", kind: "infographic", variant: "principal", infoVariant: "tarjetas" },
   "info-cronograma": { label: "Infografía · cronograma", kind: "infographic", variant: "principal", infoVariant: "cronograma" },
+  cronograma: { label: "Cronograma de actividades", kind: "schedule", variant: "principal", infoVariant: "tarjetas" },
   "info-cupos": { label: "Infografía · cupos", kind: "infographic", variant: "principal", infoVariant: "cupos" },
 } as const satisfies Record<string, { label: string; kind: FlyerKind; variant: EventVariant; infoVariant: InfographicVariant }>;
 export type ContentId = keyof typeof CONTENT_OPTIONS;
@@ -61,6 +62,8 @@ export interface PanelText {
   subtitle?: string;
   dateText?: string;
   city?: string;
+  /** Agenda lines for the schedule panel: "Día | Hora | Actividad". */
+  scheduleText?: string;
   /** Full venue override for this panel (MiradorTEC, free text, or uploaded logo). */
   venue?: VenueData;
 }
